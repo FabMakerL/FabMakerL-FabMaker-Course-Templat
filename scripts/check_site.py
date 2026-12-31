@@ -32,6 +32,7 @@ REQUIRED_PAGES = [
     "program.html",
     "project.html",
     "requirements.html",
+    "workbench.html",
     "guide.html",
     "students.html",
     "records.html",
