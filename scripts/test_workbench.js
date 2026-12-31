@@ -1,0 +1,12 @@
+const assert=require("node:assert/strict");
+const {normalize,needsEvidence,buildMarkdown}=require("../assets/js/workbench.js");
+const task={week:"W01",title:"开学与项目启动",output:"个人主页 + 学习契约",deliverable:"D1"};
+assert.equal(normalize({status:"unknown",title:33}).status,"todo");
+assert.equal(normalize({status:"unknown",title:33}).title,"");
+assert.equal(needsEvidence(normalize({})).length,6);
+const r=normalize({status:"ready",title:"我的项目",goal:"目标",process:"步骤",evidence:"链接",next:"验证",ai:"未使用"});
+assert.equal(needsEvidence(r).length,0);
+const md=buildMarkdown(task,r);
+assert.ok(md.includes("# W01 · 我的项目"));assert.ok(md.includes("D1"));assert.ok(md.includes("导师审核状态未确认"));assert.ok(md.includes("## AI / 外部资源与验证"));
+assert.ok(buildMarkdown(task,normalize({})).includes("待补充"));
+console.log("workbench data and Markdown export: passed");

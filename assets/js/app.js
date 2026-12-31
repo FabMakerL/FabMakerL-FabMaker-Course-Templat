@@ -51,7 +51,7 @@
               '<span class="brand-text"><strong>' + esc(DATA.meta.courseName) + '</strong><small>WEBB LAB · WspaceTech</small></span>' +
             "</a>" +
             '<nav class="main-nav" id="mainNav" aria-label="主导航">' + links + "</nav>" +
-            '<a class="nav-cta" href="' + url("guide.html#start") + '">开始使用 <span aria-hidden="true">↗</span></a>' +
+            '<a class="nav-cta" href="' + url("workbench.html") + '">学员工作台 <span aria-hidden="true">↗</span></a>' +
             '<button class="menu-toggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="打开导航菜单"><span></span><span></span></button>' +
           "</div>" +
         "</header>";
