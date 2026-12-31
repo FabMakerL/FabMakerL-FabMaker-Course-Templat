@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN" data-root=".">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学员作品墙｜FabMaker 课程模板</title>
+  <meta name="description" content="FabMaker 学员作品墙：按方向筛选每位学员的个人主页、当前进度、主责子系统与记录。">
+  <meta name="theme-color" content="#f3eee4">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="students">
+  <div id="siteHeader"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><span>学员作品</span></nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="eyebrow"><span class="dot"></span>People / Portfolios</p>
+            <h1>让过程有一个名字，<br>让作品有一个<em>主人。</em></h1>
+            <p class="page-lead">每位学员用一页主页记录自己的方向、目标、主责子系统、每周进展与最终证据。这里的卡片只是入口；真正的内容，在每个人自己的页面里。</p>
+          </div>
+          <aside class="page-hero-aside">
+            <p class="eyebrow"><span class="dot"></span>About this wall</p>
+            <p>示例卡片用于展示布局，不是真实学员数据。</p>
+            <p class="aside-note">发布真实页面之前，请确认姓名 / 代号、头像、作品与影像的使用许可。新增学员时，复制模板并同步更新 <code>data.js</code> 中的 students 数组。</p>
+            <div class="tag-row" style="margin-top:14px;"><a class="tag orange" href="templates/student-portfolio.html" style="text-decoration:none;">复制学员主页模板 →</a></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="wall">
+      <div class="shell">
+        <div class="section-head row">
+          <div>
+            <p class="section-kicker">The wall</p>
+            <h2 class="section-title">找到你想了解的那位学员。</h2>
+            <p class="section-desc">可以按主责方向筛选，也可以搜索姓名、角色或技能。筛选只发生在当前浏览器，不会向任何服务发送数据。</p>
+          </div>
+          <span class="tag" id="student-count" aria-live="polite">显示 0 位学员</span>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-chips" id="student-filters" role="group" aria-label="按方向筛选学员"></div>
+          <label class="search-field">
+            <span class="sr-only" style="position:absolute;left:-9999px;">搜索学员</span>
+            <input id="studentSearch" type="search" placeholder="搜索姓名、方向或技能…" autocomplete="off">
+          </label>
+        </div>
+        <div class="student-grid" id="students-grid"></div>
+        <div class="empty-state" id="students-empty" hidden>没有匹配的学员。换一个关键词或清除筛选条件试试。</div>
+        <div class="callout info" style="margin-top:26px;"><span class="callout-mark">NOTE</span><p>学员页面应至少包含：我是谁 / 我在做什么、主责子系统与分工、每周记录、作品与证据、下一步与已知限制。可直接从 <a href="templates/student-portfolio.html">学员主页模板</a> 开始，完成后删除模板提示横幅。</p></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

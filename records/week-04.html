@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN" data-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>W04 激光切割公差试片｜课程记录｜FabMaker</title>
+  <meta name="description" content="FabMaker 课程记录示例 W04：用一块公差试片找出手工装配合适的插接缝，并记录测量结果与决策依据。">
+  <meta name="theme-color" content="#f3eee4">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="record" data-nav="records">
+  <div id="siteHeader"></div>
+
+  <main id="main">
+    <section class="page-hero compact record-banner">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span aria-hidden="true">/</span><a href="../records.html">课程记录</a><span aria-hidden="true">/</span><span>W04</span></nav>
+        <div class="tag-row record-tags">
+          <span class="tag orange">W04</span>
+          <span class="tag">激光切割</span>
+          <span class="tag">公差</span>
+          <span class="tag">团队</span>
+        </div>
+        <h1 class="record-title">切 3 mm 木板之前，<br>我们先切了一块‘公差试片’</h1>
+        <p class="record-meta-row"><span>2026-10-30</span><span>第 2 组 / 示例记录</span><span>M04 · W04</span><span>D3</span></p>
+        <p class="page-lead" style="margin-top:18px;">把 10 mm 的榫头切出来之后，它并不正好是 10 mm。我们没有猜补偿值，而是做了一块包含不同缝宽的试片，让手和卡尺一起做决定。</p>
+      </div>
+    </section>
+
+    <div class="detail-shell">
+      <div class="shell detail-grid">
+        <div class="detail-main">
+          <div class="template-banner"><strong>示例周志</strong><span>本页为写法演示。板材、机器、参数与测试数据均为示例值，请按你们实验室的实测结果替换；不要直接照抄参数上机。</span></div>
+
+          <div class="record-summary">
+            <span class="summary-label">This week in one sentence</span>
+            <p>不要问“激光切出来准不准”，要问“在这台机器、这种材料、这个方向上，多大的缝能让我们装配成功”。</p>
+          </div>
+
+          <section class="detail-section" id="question">
+            <p class="detail-kicker">01 / This week's question</p>
+            <h2>设计尺寸是 10 mm，切出来还是 10 mm 吗？</h2>
+            <p>激光切割存在切缝宽度，材料厚度、功率、速度、焦点与排烟都会影响实际尺寸；手工装配又叠加了人的力度与目测误差。我们想找一个“轻推能进、翻转不掉”的插接缝，而不是追求卡尺上的完美数字。</p>
+            <div class="kpi-row">
+              <div class="kpi-card"><span>TEST MATERIAL / 示例</span><strong>3 mm 椴木板</strong><small>以卡尺实测厚度为准，不以标称值为准。</small></div>
+              <div class="kpi-card"><span>VARIABLE / 示例</span><strong>0.1 mm 步进</strong><small>试片包含 9 组不同缝宽，保持其他参数不变。</small></div>
+              <div class="kpi-card"><span>DECISION RULE / 示例</span><strong>能装 + 不掉</strong><small>轻推能进，翻转后不脱开；结合装配体验判断。</small></div>
+            </div>
+            <div class="callout warn"><span class="callout-mark">LAB</span><p><strong>不同机器与材料不能直接套用参数。</strong>请在导师指导下完成设备培训，确认材料、功率、速度、通风与防火要求，并用你们自己的试片确认工艺窗口。</p></div>
+          </section>
+
+          <section class="detail-section" id="process">
+            <p class="detail-kicker">02 / How we did it</p>
+            <h2>过程：把“感觉”变成一组可比较的样本</h2>
+            <ol class="process-steps">
+              <li class="process-step">
+                <span class="process-num">01</span>
+                <div class="process-body"><h3>先确认材料与机器的实际状态</h3><p>同一张板取 5 个点量厚度，检查板面是否平整；确认镜头清洁、排烟与冷却正常，记录设备编号、日期和班次。示例值：厚度均值 3.0 mm，范围 2.9–3.1 mm。</p></div>
+              </li>
+              <li class="process-step">
+                <span class="process-num">02</span>
+                <div class="process-body"><h3>做一块只改变一个变量的试片</h3><p>设计 9 组插接缝，从 9.2 mm 到 10.0 mm 以 0.1 mm 步进；轮廓、速度与功率保持一致。每组留一个可识别的刻号，避免切完后分不清。</p></div>
+              </li>
+              <li class="process-step">
+                <span class="process-num">03</span>
+                <div class="process-body"><h3>用卡尺量，也用手装</h3><p>每组测 3 次取均值，同时做插接测试：过紧、轻推能进且翻转不掉、偏松。记录是谁装的、是否需要修锉，因为“装配成功”不只取决于数字。</p></div>
+              </li>
+              <li class="process-step">
+                <span class="process-num">04</span>
+                <div class="process-body"><h3>选定一档，并记录被否决的档位</h3><p>本次示例最终选 10.0 mm 设计缝宽所在档位，不把“最紧”当作“最好”。失败档位也保留在表中，提醒后续不要重复试验。</p></div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="detail-section" id="data">
+            <p class="detail-kicker">03 / What we measured</p>
+            <h2>关键数据：设计值、实测值与装配体验一起看</h2>
+            <div class="table-wrap">
+              <table class="data-table compact">
+                <thead><tr><th scope="col">设计缝宽 / mm</th><th scope="col">实测均值 / mm</th><th scope="col">装配感受</th><th scope="col">结论</th></tr></thead>
+                <tbody>
+                  <tr><td>9.6</td><td>9.63</td><td>完全装不进，边缘起毛</td><td class="cell-muted">放弃</td></tr>
+                  <tr><td>9.8</td><td>9.84</td><td>很紧，要修锉</td><td class="cell-muted">放弃</td></tr>
+                  <tr><td><strong>10.0</strong></td><td><strong>10.04</strong></td><td><strong>轻推能进，翻转不掉</strong></td><td><strong>选定（示例）</strong></td></tr>
+                  <tr><td>10.2</td><td>10.25</td><td>偏松，翻转会掉</td><td class="cell-muted">放弃</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-caption">示例数据，仅展示记录格式；不是实测结果，也不能作为加工参数使用。完整试片包含 9 组，这里摘录 4 组。</p>
+
+            <div class="quote-panel"><p>“我们原本想让缝越紧越牢，结果最紧的那组把木板边缘压毛了。真正稳定的连接，是尺寸、材料和装配手法一起配合出来的。”</p><cite>— 第 2 组复盘</cite></div>
+          </section>
+
+          <section class="detail-section" id="pitfall">
+            <p class="detail-kicker">04 / What went wrong</p>
+            <h2>踩坑与修正</h2>
+            <div class="callout danger"><span class="callout-mark">PITFALL</span><div><p><strong>现象：</strong>第一轮试片刻号太小，切完后无法分辨每个缝的编号；同时把板子翻面后装配手感不一致。</p><p><strong>原因：</strong>排版时只考虑了切割轮廓，没有给识别标记留空间；装配测试没有固定板子的朝向。</p><p><strong>修正：</strong>第二轮把刻号放大并放在左上角，所有插接测试统一从同一面穿入；在记录表里增加“朝向”一列。</p></div></div>
+          </section>
+
+          <section class="detail-section" id="evidence">
+            <p class="detail-kicker">05 / Evidence</p>
+            <h2>证据位：照片与测量同框</h2>
+            <div class="evidence-grid">
+              <figure class="figure-slot">
+                <div class="figure-space"><div><strong>PHOTO / 公差试片</strong><span>替换为：整块试片俯拍，9 组缝与刻号清晰可见。</span></div></div>
+                <figcaption>示例占位：试片旁放一把直尺作为比例参照。</figcaption>
+              </figure>
+              <figure class="figure-slot">
+                <div class="figure-space"><div><strong>PHOTO / 卡尺测量</strong><span>替换为：卡尺夹住选定缝宽的读数照片。</span></div></div>
+                <figcaption>示例占位：拍清读数、测量位置与试片编号。</figcaption>
+              </figure>
+              <figure class="figure-slot wide">
+                <div class="figure-space"><div><strong>VIDEO / 插接动作</strong><span>替换为：10–20 秒连续视频，展示“轻推能进”和“翻转不掉”的完整动作。</span></div></div>
+                <figcaption>示例占位：不要剪辑掉失败尝试；失败动作同样是判断依据。</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="detail-section" id="ai">
+            <p class="detail-kicker">06 / AI &amp; tools</p>
+            <h2>AI 与工具使用声明</h2>
+            <div class="disclosure-snippet">AI 使用声明（示例）：
+工具 / 模型：未用生成式 AI 生成测量结果。
+用途：用表格软件计算均值；用激光切割软件排版；查阅设备 SOP。
+我如何验证：重复测量 3 次 + 手工插接 + 组内复核。
+未验证 / 局限：样本只覆盖一种板材与一个批次，不能外推到其他机器、材料或厚度。</div>
+          </section>
+
+          <section class="detail-section" id="next">
+            <p class="detail-kicker">07 / Next</p>
+            <h2>下周：把公差写进结构设计</h2>
+            <ul class="checklist todo">
+              <li>把选定缝宽同步到榫卯结构尺寸，并标注版本。</li>
+              <li>换一个材料批次或方向，做 3 组验证是否仍可装配。</li>
+              <li>把切割排版图、参数表与试片照片链接到 D3。</li>
+              <li>在 G1 前完成首件装配，记录松动、开裂或需要修锉的位置。</li>
+            </ul>
+          </section>
+        </div>
+
+        <aside class="detail-aside" aria-label="周志信息与提交清单">
+          <section class="profile-card">
+            <span class="status-pill">示例 · 已发布</span>
+            <h2 class="aside-title" style="margin-top:16px;">周志信息</h2>
+            <ul class="aside-list">
+              <li>周次：W04 · M04 数字切割与公差</li>
+              <li>日期：2026-10-30（示例）</li>
+              <li>记录：第 2 组 / 示例</li>
+              <li>关联：D3 结构设计与工艺证据包</li>
+              <li>建议截止：每周日 23:59</li>
+            </ul>
+          </section>
+          <section class="aside-card soft">
+            <h2 class="aside-title">本页目录</h2>
+            <nav class="aside-nav" aria-label="本页目录">
+              <a href="#question">01 / 本周问题</a>
+              <a href="#process">02 / 过程</a>
+              <a href="#data">03 / 数据</a>
+              <a href="#pitfall">04 / 踩坑与修正</a>
+              <a href="#evidence">05 / 证据</a>
+              <a href="#ai">06 / AI 声明</a>
+              <a href="#next">07 / 下周</a>
+            </nav>
+          </section>
+          <section class="aside-card soft">
+            <h2 class="aside-title">相关入口</h2>
+            <ul class="aside-list">
+              <li><a href="../requirements.html#D3">D3 结构证据包</a></li>
+              <li><a href="../project.html#outline">主题项目阶段大纲</a></li>
+              <li><a href="../guide.html#standards">命名与媒体规范</a></li>
+            </ul>
+          </section>
+          <section class="aside-card soft">
+            <p class="small muted" style="margin-bottom:12px;">真实周志请从模板开始，替换内容并删除示例提示。</p>
+            <div class="aside-links"><a class="btn btn-small" href="../templates/weekly-record.html">打开周志模板 <span class="arrow" aria-hidden="true">→</span></a></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

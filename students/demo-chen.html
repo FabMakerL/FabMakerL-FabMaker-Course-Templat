@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN" data-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>示例学员 Chen｜学员作品集｜FabMaker</title>
+  <meta name="description" content="示例学员 Chen 的个人作品集页面，演示软件与交互方向的学员如何记录界面、通信、状态机与测试。" />
+  <meta name="theme-color" content="#f3eee4">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="student" data-nav="students">
+  <div id="siteHeader"></div>
+
+  <main id="main">
+    <section class="student-banner accent-blue">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span aria-hidden="true">/</span><a href="../students.html">学员作品</a><span aria-hidden="true">/</span><span>示例学员 Chen</span></nav>
+        <div class="student-banner-grid">
+          <div>
+            <div class="student-banner-id">
+              <span class="avatar avatar-xl accent-blue" aria-hidden="true">CH</span>
+              <div>
+                <h1>示例学员 Chen</h1>
+                <p class="student-banner-role">界面 / 通信 · 软件方向 · W08</p>
+              </div>
+            </div>
+            <p class="page-lead">“把状态机变成一个看得懂、停得下来的界面。”</p>
+            <div class="tag-row">
+              <span class="tag blue">浏览器控制页</span>
+              <span class="tag">通信心跳</span>
+              <span class="tag">异常状态</span>
+              <span class="tag yellow">进行中</span>
+            </div>
+          </div>
+          <aside class="student-banner-side">
+            <h2 class="aside-title">This week at a glance</h2>
+            <div class="mini-meta">
+              <div><span>当前周次</span><strong>W08</strong></div>
+              <div><span>课程进度</span><strong>45%</strong></div>
+              <div><span>主责子系统</span><strong>界面与通信</strong></div>
+              <div><span>当前重点</span><strong>STOP 与心跳</strong></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="detail-shell">
+      <div class="shell detail-grid">
+        <div class="detail-main">
+          <div class="template-banner"><strong>示例页面</strong><span>本页为软件 / 界面方向的版式演示。请替换为真实项目内容，不要保留示例数据。</span></div>
+
+          <section class="detail-section" id="about">
+            <p class="detail-kicker">01 / About this portfolio</p>
+            <h2>界面不是“皮肤”，它是安全边界的一部分。</h2>
+            <p>我负责 ARES-1 的浏览器控制页、状态显示与通信约定。一个按钮的默认状态、失焦行为和错误提示，都会直接影响车会不会停下来。所以我更愿意先把状态和异常路径画清楚，再去调样式。</p>
+            <div class="quote-panel"><p>“用户看见的每一个状态，都应该对应代码里一个真实存在的状态。”</p><cite>— 我的界面设计原则</cite></div>
+          </section>
+
+          <section class="detail-section" id="focus">
+            <p class="detail-kicker">02 / My subsystem</p>
+            <h2>主责子系统：可解释的遥控界面</h2>
+            <div class="grid-2">
+              <article class="guide-card">
+                <h3>我负责的范围</h3>
+                <ul class="checklist">
+                  <li>控制页的布局、按钮层级与移动端适配。</li>
+                  <li>STOP、解锁、复位与摇杆失焦行为。</li>
+                  <li>状态、电量、图传与错误信息的展示。</li>
+                  <li>前端与固件的消息格式、超时与重连说明。</li>
+                </ul>
+              </article>
+              <article class="guide-card">
+                <h3>接口约定</h3>
+                <ul class="checklist">
+                  <li>命令必须带序号或时间戳，避免旧消息覆盖新状态。</li>
+                  <li>任何 STOP 之后，界面只能回到“待命”，不能自动恢复“行驶”。</li>
+                  <li>链路断开、摇杆失焦和页面切换都立即发送停止。</li>
+                  <li>错误提示要说明“发生了什么”和“下一步怎么办”。</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <section class="detail-section" id="log">
+            <p class="detail-kicker">03 / Weekly notes</p>
+            <h2>每周记录：让界面和状态机对齐</h2>
+            <ol class="timeline">
+              <li class="timeline-item">
+                <span class="timeline-date">W08 · 2026-11-27</span>
+                <div class="timeline-card">
+                  <h3>画了 11 个异常分支，只留下 5 个主状态</h3>
+                  <p>把断线、低电、传感器异常、按钮失焦和手动停止分别映射到 HOLD 或 FAULT，并给每个状态配了一句用户能看懂的话。</p>
+                  <div class="tag-row"><span class="tag blue">状态机</span><span class="tag">交互</span><span class="tag">异常</span></div>
+                </div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">W04 · 2026-10-30</span>
+                <div class="timeline-card">
+                  <h3>先把控制页做成“出手就能停”</h3>
+                  <p>大 STOP 固定在首屏可见区域，不藏在菜单里；测试了手指滑出、切到后台和网络断开三种情况。</p>
+                  <div class="tag-row"><span class="tag">原型</span><span class="tag">可用性</span></div>
+                </div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">W01 · 2026-10-09</span>
+                <div class="timeline-card">
+                  <h3>确定记录格式：先写清问题，再贴链接</h3>
+                  <p>我的页面从最简单的“这周我想知道什么”开始，避免变成只堆截图的相册。</p>
+                  <div class="tag-row"><span class="tag">D1</span><span class="tag">记录规范</span></div>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="detail-section" id="work">
+            <p class="detail-kicker">04 / Artifacts</p>
+            <h2>界面与通信文件</h2>
+            <div class="artifact-grid">
+              <div class="artifact-card"><div class="artifact-cover blue"><span class="cover-glyph">UI</span></div><div class="artifact-info"><span class="artifact-type">界面占位</span><h3>控制页原型</h3><p>示例位置：放原型链接、状态说明与可用性记录。</p></div></div>
+              <div class="artifact-card"><div class="artifact-cover green"><span class="cover-glyph">API</span></div><div class="artifact-info"><span class="artifact-type">协议占位</span><h3>消息格式 v0.2</h3><p>示例位置：放字段表、心跳与超时约定。</p></div></div>
+              <div class="artifact-card"><div class="artifact-cover orange"><span class="cover-glyph">LOG</span></div><div class="artifact-info"><span class="artifact-type">测试占位</span><h3>异常路径测试</h3><p>示例位置：放断线、失焦、STOP 的测试记录。</p></div></div>
+            </div>
+          </section>
+
+          <section class="detail-section" id="next">
+            <p class="detail-kicker">05 / Next</p>
+            <h2>下一步：把约定变成可重复的测试</h2>
+            <ul class="checklist todo">
+              <li>把 STOP、复位、重新解锁写成最小测试脚本。</li>
+              <li>和固件同学对一次消息字段与心跳超时。</li>
+              <li>用真实手机验证触控反馈、横屏与弱网表现。</li>
+              <li>整理 G4 前的联调清单，标出仍会影响安全边界的未知项。</li>
+            </ul>
+          </section>
+        </div>
+
+        <aside class="detail-aside" aria-label="学员信息与页面导航">
+          <section class="profile-card">
+            <div class="profile-head"><span class="avatar avatar-xl accent-blue" aria-hidden="true">CH</span><div><h2 class="profile-name">示例学员 Chen</h2><p class="profile-role">界面 / 通信</p></div></div>
+            <p class="profile-quote">“让每个状态都有下一步，让每个按钮都能被预期。”</p>
+            <div class="progress-ring" style="--p:45;background:conic-gradient(var(--blue) calc(45 * 1%), var(--paper-strong) 0);" role="progressbar" aria-label="课程进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45">
+              <div class="ring-center"><strong>45%</strong><small>W08 / 12</small></div>
+            </div>
+            <p class="ring-caption">示例进度。<br>实际页面请按自己的证据完成情况更新。</p>
+          </section>
+          <nav class="aside-card soft" aria-label="页面目录">
+            <h2 class="aside-title">本页目录</h2>
+            <div class="aside-nav">
+              <a href="#about">01 / 我在做什么</a>
+              <a href="#focus">02 / 主责子系统</a>
+              <a href="#log">03 / 每周记录</a>
+              <a href="#work">04 / 文件占位</a>
+              <a href="#next">05 / 下一步</a>
+            </div>
+          </nav>
+          <section class="aside-card soft">
+            <h2 class="aside-title">相关入口</h2>
+            <ul class="aside-list">
+              <li><a href="../requirements.html#D5">D5 嵌入式与交互 Demo</a></li>
+              <li><a href="../requirements.html#D6">D6 主题项目集成与测试</a></li>
+              <li><a href="../guide.html#workflow">Git 提交流程</a></li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

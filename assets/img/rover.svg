@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" role="img" aria-labelledby="title desc">
+  <title id="title">火星探测车 ARES-1 概念示意图</title>
+  <desc id="desc">一台四轮差速的小型探测车，带前视云台摄像头、顶部太阳能板造型和黄色信号弧线。</desc>
+  <defs>
+    <linearGradient id="bodyShade" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#fff8e9"/>
+      <stop offset="1" stop-color="#e9dcc7"/>
+    </linearGradient>
+    <radialGradient id="lens" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#b6f2e7"/>
+      <stop offset="0.35" stop-color="#42a9a7"/>
+      <stop offset="1" stop-color="#113a3d"/>
+    </radialGradient>
+  </defs>
+
+  <!-- transmission / signal -->
+  <g fill="none" stroke="#dfe75c" stroke-linecap="round">
+    <path d="M428 83c14-26 43-37 68-27" stroke-width="5"/>
+    <path d="M437 103c20-40 67-55 105-35" stroke-width="4" opacity=".8"/>
+    <path d="M448 122c26-54 90-72 143-42" stroke-width="3" opacity=".55"/>
+  </g>
+  <circle cx="426" cy="94" r="7" fill="#ed5a2b" stroke="#15211c" stroke-width="3"/>
+
+  <!-- ground -->
+  <ellipse cx="281" cy="283" rx="199" ry="15" fill="#08100d" opacity=".32"/>
+  <path d="M55 286h450" fill="none" stroke="#93a79b" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 13" opacity=".7"/>
+
+  <!-- rear antenna -->
+  <path d="M182 137l-25-45" fill="none" stroke="#c7d2cb" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="156" cy="89" r="6" fill="#ed5a2b" stroke="#15211c" stroke-width="2.5"/>
+
+  <!-- far wheels -->
+  <g fill="#26362f" stroke="#0c1612" stroke-width="4">
+    <circle cx="192" cy="243" r="25"/>
+    <circle cx="352" cy="243" r="25"/>
+  </g>
+  <g fill="none" stroke="#6f8c7e" stroke-width="2.5" opacity=".75">
+    <circle cx="192" cy="243" r="10"/>
+    <circle cx="352" cy="243" r="10"/>
+  </g>
+
+  <!-- chassis -->
+  <rect x="139" y="214" width="246" height="29" rx="11" fill="#15211c" stroke="#09110d" stroke-width="3"/>
+  <path d="M167 228h29M314 228h28" fill="none" stroke="#dfe75c" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+
+  <!-- body -->
+  <path d="M151 172l10-35h175l27 35v47H143v-47z" fill="url(#bodyShade)" stroke="#15211c" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M143 184h220v21H143z" fill="#ed5a2b" stroke="#15211c" stroke-width="3.5"/>
+  <path d="M159 158h39v17h-49z" fill="#15211c" opacity=".1"/>
+  <text x="169" y="204" fill="#fff8e9" font-family="Consolas, monospace" font-size="12" font-weight="700" letter-spacing="2.2">ARES-1</text>
+  <g fill="none" stroke="#15211c" stroke-width="3" stroke-linecap="round">
+    <path d="M242 152h22M274 152h16"/>
+  </g>
+  <circle cx="328" cy="172" r="7" fill="#dfe75c" stroke="#15211c" stroke-width="3"/>
+
+  <!-- front bumper / sensor bar -->
+  <rect x="361" y="202" width="18" height="48" rx="7" fill="#226f5b" stroke="#15211c" stroke-width="3.5"/>
+  <circle cx="370" cy="214" r="4" fill="#dfe75c" stroke="#15211c" stroke-width="1.5"/>
+  <circle cx="370" cy="228" r="4" fill="#101b16" stroke="#15211c" stroke-width="1.5"/>
+
+  <!-- top solar deck -->
+  <path d="M171 137l17-30h134l25 30z" fill="#dfe75c" stroke="#15211c" stroke-width="4.5" stroke-linejoin="round"/>
+  <g fill="none" stroke="#15211c" stroke-width="2" opacity=".55">
+    <path d="M195 137l18-30M225 137l18-30M255 137l18-30M285 137l18-30M313 137l16-30"/>
+    <path d="M180 124h168M175 113h177"/>
+  </g>
+
+  <!-- camera mast + head -->
+  <rect x="300" y="117" width="20" height="64" rx="8" fill="#d9cbb8" stroke="#15211c" stroke-width="4"/>
+  <g transform="rotate(-7 338 84)">
+    <rect x="301" y="61" width="87" height="53" rx="16" fill="#fff8e9" stroke="#15211c" stroke-width="4.5"/>
+    <rect x="311" y="69" width="18" height="4" rx="2" fill="#ed5a2b"/>
+    <circle cx="363" cy="88" r="16" fill="#15211c"/>
+    <circle cx="363" cy="88" r="11" fill="url(#lens)"/>
+    <circle cx="358" cy="83" r="3" fill="#fff" opacity=".8"/>
+    <circle cx="337" cy="79" r="3.2" fill="#dfe75c"/>
+  </g>
+
+  <!-- near wheels -->
+  <g>
+    <circle cx="203" cy="251" r="34" fill="#17241e" stroke="#09110d" stroke-width="5"/>
+    <circle cx="203" cy="251" r="21" fill="#2e4037" stroke="#759184" stroke-width="2.5"/>
+    <g stroke="#cfdbd3" stroke-width="2.4" stroke-linecap="round" opacity=".8">
+      <path d="M203 231v40M183 251h40M189 237l28 28M217 237l-28 28"/>
+    </g>
+    <circle cx="203" cy="251" r="5" fill="#dfe75c" stroke="#09110d" stroke-width="2"/>
+  </g>
+  <g>
+    <circle cx="352" cy="251" r="34" fill="#17241e" stroke="#09110d" stroke-width="5"/>
+    <circle cx="352" cy="251" r="21" fill="#2e4037" stroke="#759184" stroke-width="2.5"/>
+    <g stroke="#cfdbd3" stroke-width="2.4" stroke-linecap="round" opacity=".8">
+      <path d="M352 231v40M332 251h40M338 237l28 28M366 237l-28 28"/>
+    </g>
+    <circle cx="352" cy="251" r="5" fill="#dfe75c" stroke="#09110d" stroke-width="2"/>
+  </g>
+
+  <!-- fender arcs -->
+  <g fill="none" stroke="#15211c" stroke-width="5" stroke-linecap="round">
+    <path d="M164 225c19-28 53-33 78-9"/>
+    <path d="M313 218c22-24 53-22 77 4"/>
+  </g>
+  <g fill="none" stroke="#ed5a2b" stroke-width="3" stroke-linecap="round">
+    <path d="M181 211c14-11 31-12 45-4"/>
+  </g>
+</svg>

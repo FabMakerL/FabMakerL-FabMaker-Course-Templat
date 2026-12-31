@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN" data-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>W01 从空仓库到个人主页｜课程记录｜FabMaker</title>
+  <meta name="description" content="FabMaker 课程记录示例 W01：怎样把个人主页、记录规范、分支保护与第一次 PR 跑通。">
+  <meta name="theme-color" content="#f3eee4">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="record" data-nav="records">
+  <div id="siteHeader"></div>
+
+  <main id="main">
+    <section class="page-hero compact record-banner">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span aria-hidden="true">/</span><a href="../records.html">课程记录</a><span aria-hidden="true">/</span><span>W01</span></nav>
+        <div class="tag-row record-tags">
+          <span class="tag orange">W01</span>
+          <span class="tag">项目启动</span>
+          <span class="tag">Git</span>
+          <span class="tag">记录规范</span>
+        </div>
+        <h1 class="record-title">从空仓库到个人主页：<br>先把记录系统搭起来</h1>
+        <p class="record-meta-row"><span>2026-10-09</span><span>课程组 / 示例记录</span><span>M01 · W01</span><span>D1</span></p>
+        <p class="page-lead" style="margin-top:18px;">第一周不急着做作品。我们先把每位学员的页面、周志入口、提交规则和证据标准放进同一个空间，然后用一次真实的 PR 验证这套流程。</p>
+      </div>
+    </section>
+
+    <div class="detail-shell">
+      <div class="shell detail-grid">
+        <div class="detail-main">
+          <div class="template-banner"><strong>示例周志</strong><span>本页用于演示“周志详情页”的写法与版式。姓名、日期、截图与过程均为示例，不代表任何真实课程结果。</span></div>
+
+          <div class="record-summary">
+            <span class="summary-label">This week in one sentence</span>
+            <p>用一条可走通的提交流程，把“以后每周都要记录”变成一件不需要重新解释的事。</p>
+          </div>
+
+          <section class="detail-section" id="question">
+            <p class="detail-kicker">01 / This week's question</p>
+            <h2>怎样让每个人的进度，都能被看见又不过度打扰？</h2>
+            <p>如果记录门槛太高，大家会等到结课前一次性补交；如果完全没有结构，页面又会变成难以检索的图片堆。我们给第一周定的目标不是“写得多”，而是让每位学员能独立完成一次“改页面—提分支—开 PR—被评审—合并”的循环。</p>
+            <h3>本周完成情况</h3>
+            <ul class="checklist">
+              <li>确定六个阶段、八项个人必做与默认提交节奏。</li>
+              <li>搭好首页、主题项目、必做清单与两个详情模板。</li>
+              <li>让每位学员用自己的代号建立页面，并保留可替换的素材位置。</li>
+              <li>完成一次从分支到合并的演练，所有链接在发布后复查。</li>
+            </ul>
+          </section>
+
+          <section class="detail-section" id="process">
+            <p class="detail-kicker">02 / How we did it</p>
+            <h2>过程：先把规则写进流程</h2>
+            <ol class="process-steps">
+              <li class="process-step">
+                <span class="process-num">01</span>
+                <div class="process-body"><h3>先用一页纸把课程骨架定下来</h3><p>主题项目、阶段闸门与必做交付先对齐。没有这一步，页面就只是漂亮的空壳：谁都可以往上放内容，但没人知道“完成”是什么。</p></div>
+              </li>
+              <li class="process-step">
+                <span class="process-num">02</span>
+                <div class="process-body"><h3>把公共结构放进数据文件</h3><p>阶段卡片、必做项、学员卡片与周志列表统一在 <code>data.js</code> 中维护；学员只改自己的详情页和素材，避免每次提交都去动全站结构。</p></div>
+              </li>
+              <li class="process-step">
+                <span class="process-num">03</span>
+                <div class="process-body"><h3>用一次小改动走完整条 PR 流程</h3><p>从 <code>main</code> 开分支、修改个人页面、本地检查、提交、开 PR、找同伴评审、合并。演练的目的不是“多一个作业”，而是提前发现权限、路径和命名问题。</p></div>
+              </li>
+              <li class="process-step">
+                <span class="process-num">04</span>
+                <div class="process-body"><h3>发布后，用无痕窗口再看一遍</h3><p>确认页面不是“本地看起来能开”，而是真正部署后的地址也能打开。重点检查导航、图片路径、返回首页和窄屏菜单——这些最容易在复制模板后失效。</p></div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="detail-section" id="pitfall">
+            <p class="detail-kicker">03 / What we changed</p>
+            <h2>我们先删掉了一个“看起来很方便”的设计</h2>
+            <div class="quote-panel"><p>“一开始想让所有人直接在同一个 HTML 里改自己的部分。后来发现，导航和页脚一改，所有人都会冲突；更重要的是，没人知道页面上哪一段该由谁负责。”</p><cite>— 第一周的流程复盘</cite></div>
+            <p>于是改成：公共部分集中在 <code>app.js</code>，课程级内容集中在 <code>data.js</code>，每个人只维护自己的详情页与素材目录。冲突少了，责任也更清楚。</p>
+          </section>
+
+          <section class="detail-section" id="evidence">
+            <p class="detail-kicker">04 / Evidence</p>
+            <h2>留下哪些证据</h2>
+            <div class="evidence-grid">
+              <figure class="figure-slot">
+                <div class="figure-space"><div><strong>SCREENSHOT / 本地预览</strong><span>替换为：首页与个人页在本地服务器中打开的截图，能看见地址栏或终端。</span></div></div>
+                <figcaption>示例占位：截图不是代码，PR 里仍需提供可查看的页面或文件链接。</figcaption>
+              </figure>
+              <figure class="figure-slot">
+                <div class="figure-space"><div><strong>PR / 首次评审</strong><span>替换为：PR 页面截图，能看见修改范围、说明与至少一条评审意见。</span></div></div>
+                <figcaption>示例占位：记录谁评审、指出了什么、最后怎么处理。</figcaption>
+              </figure>
+              <figure class="figure-slot wide">
+                <div class="figure-space"><div><strong>CHECK / 发布后复查</strong><span>替换为：无痕窗口访问 Pages 地址的结果，附上检查日期与页面清单。</span></div></div>
+                <figcaption>示例占位：部署成功不等于页面正确；至少检查首页、模板页、导航与一条详情。</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="detail-section" id="ai">
+            <p class="detail-kicker">05 / AI &amp; tools</p>
+            <h2>AI 与工具使用声明</h2>
+            <div class="disclosure-snippet">AI 使用声明（示例）：
+工具 / 模型：未使用生成式 AI 生成过程数据。
+用途：用编辑器与浏览器调试页面；使用 Git 管理版本。
+我如何验证：本地预览 + 链接检查 + 无痕窗口访问 + 同伴评审。
+已知限制：示例 HTML 模板不含自动内容校验，学员需自行检查媒体与文字真实性。</div>
+          </section>
+
+          <section class="detail-section" id="next">
+            <p class="detail-kicker">06 / Next</p>
+            <h2>下周：把“我会做什么”变成可验收的需求</h2>
+            <ul class="checklist todo">
+              <li>每位学员提交 D1 个人主页链接与学习契约。</li>
+              <li>主题项目组完成一页纸 PRD 草稿。</li>
+              <li>把验收指标写成可以测量的句式，避免“稳定”“好用”这类无法判定的词。</li>
+              <li>列出设备预约与材料采购的阻塞项。</li>
+            </ul>
+          </section>
+        </div>
+
+        <aside class="detail-aside" aria-label="周志信息与提交清单">
+          <section class="profile-card">
+            <span class="status-pill">示例 · 已发布</span>
+            <h2 class="aside-title" style="margin-top:16px;">周志信息</h2>
+            <ul class="aside-list">
+              <li>周次：W01 · M01 项目启动与记录</li>
+              <li>日期：2026-10-09（示例）</li>
+              <li>记录：课程组 / 示例</li>
+              <li>关联：D1 个人主页与学习契约</li>
+              <li>建议截止：每周日 23:59</li>
+            </ul>
+          </section>
+          <section class="aside-card soft">
+            <h2 class="aside-title">本页目录</h2>
+            <nav class="aside-nav" aria-label="本页目录">
+              <a href="#question">01 / 本周问题</a>
+              <a href="#process">02 / 过程</a>
+              <a href="#pitfall">03 / 修正</a>
+              <a href="#evidence">04 / 证据</a>
+              <a href="#ai">05 / AI 声明</a>
+              <a href="#next">06 / 下周</a>
+            </nav>
+          </section>
+          <section class="aside-card soft">
+            <h2 class="aside-title">复制这篇结构</h2>
+            <p class="small muted" style="margin-bottom:14px;">真实周志请从模板开始，替换内容并删除示例提示。</p>
+            <div class="aside-links"><a class="btn btn-small" href="../templates/weekly-record.html">打开周志模板 <span class="arrow" aria-hidden="true">→</span></a></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

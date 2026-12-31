@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-CN" data-root=".">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>使用规范｜FabMaker 课程模板</title>
+  <meta name="description" content="FabMaker 课程模板使用规范：快速启动、角色分工、Git 提交流程、文件命名、证据与隐私规则、AI 使用声明、内容编辑与发布方法。">
+  <meta name="theme-color" content="#f3eee4">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="guide">
+  <div id="siteHeader"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><span>使用规范</span></nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="eyebrow"><span class="dot"></span>How to use this template</p>
+            <h1>先立规矩，<br><em>再谈创造。</em></h1>
+            <p class="page-lead">这个模板把“课程展示”与“过程记录”放在同一个仓库里：主页让人找到你，主题项目给人共同目标，必做清单定义最低交付，Git 流程让每一次提交都可回溯。先读完这一页，再开始改内容。</p>
+            <div class="quick-links" aria-label="本页导航">
+              <a href="#start">5 分钟启动</a>
+              <a href="#roles">角色</a>
+              <a href="#workflow">Git 流程</a>
+              <a href="#structure">文件结构</a>
+              <a href="#standards">内容规范</a>
+              <a href="#ai">AI 使用</a>
+              <a href="#edit">编辑指南</a>
+              <a href="#publish">发布与检查</a>
+            </div>
+          </div>
+          <aside class="page-hero-aside">
+            <p class="eyebrow"><span class="dot"></span>Three constants</p>
+            <p>证据优先。边界先写。提交可追溯。</p>
+            <p class="aside-note">技术栈：纯 HTML / CSS / JavaScript，零构建依赖，本地可打开，GitHub Pages 可直接托管。参考的是信息结构，不是官方合作或复制其内容。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="start">
+      <div class="shell">
+        <div class="section-head">
+          <p class="section-kicker">Quick start</p>
+          <h2 class="section-title">从复制仓库到第一页上线，<br>先走通这六步。</h2>
+          <p class="section-desc">第一次本地预览约 5 分钟；启用 Pages、配置分支保护和邀请成员通常还需要 15–30 分钟。请由课程组先完成一次完整演练，再让学员进入。</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card reveal"><span class="step-number">01</span><h3>复制模板</h3><p>点击仓库的 <strong>Use this template</strong> 创建课程仓库，或把本仓库 fork 到课程组织。不要直接在模板仓库里写班级真实记录。</p></article>
+          <article class="step-card reveal"><span class="step-number">02</span><h3>改课程配置</h3><p>先改 <code>assets/js/data.js</code> 的课程名、届次、统计数字、阶段与必做项；再替换首页、主题项目页里的示例文案。</p></article>
+          <article class="step-card reveal"><span class="step-number">03</span><h3>本地预览</h3><p>在仓库根目录启动任意静态服务器。不要直接双击依赖查询参数的页面，某些浏览器的本地文件策略会阻止脚本读取。</p></article>
+          <article class="step-card reveal"><span class="step-number">04</span><h3>启用 Pages</h3><p>首次推送后，在 GitHub 仓库 <strong>Settings → Pages → Build and deployment → Source</strong> 选择 <strong>GitHub Actions</strong>。仓库已包含发布工作流。</p></article>
+          <article class="step-card reveal"><span class="step-number">05</span><h3>加第一位学员</h3><p>复制 <code>templates/student-portfolio.html</code> 到 <code>students/&lt;github-handle&gt;.html</code>，替换内容，并在 <code>data.js</code> 的 students 数组里增加一张卡片。</p></article>
+          <article class="step-card reveal"><span class="step-number">06</span><h3>跑通一次提交流程</h3><p>新建分支、改页面、本地检查、开 PR、请同伴评审、合并到 main。第一次就按最终流程走，后面才不会返工。</p></article>
+        </div>
+        <div class="split-2" style="margin-top:30px;">
+          <div>
+            <pre class="code-block" aria-label="本地预览命令"><span class="comment"># 进入你的课程仓库</span>
+cd FabMaker-Course-Template
+
+<span class="comment"># Python 3 已安装时，任选一种启动方式</span>
+<span class="cmd">python3</span> -m http.server 8000
+<span class="comment"># Windows 若没有 python3 命令，可用：</span>
+<span class="cmd">python</span> -m http.server 8000
+
+<span class="comment"># 浏览器打开</span>
+http://localhost:8000</pre>
+          </div>
+          <div class="guide-copy">
+            <h3>你需要准备什么</h3>
+            <p>一个 GitHub 仓库的写入权限；能运行 Git 的电脑；一个静态文件服务器（Python 自带即可）；现代浏览器。模板本身不依赖 Node.js、npm 或任何第三方 CDN。</p>
+            <h3>发布前最少检查</h3>
+            <p>在仓库根目录运行 <code>python scripts/check_site.py</code>（Windows 可用 <code>python scripts\check_site.py</code>）。它会检查关键页面、站内链接、锚点、资源文件和示例数据引用。</p>
+            <p>GitHub 的 Pages 站点通常需要 1–3 分钟完成首次部署。若长时间 404，先看 Actions 是否成功，再确认 Pages 的 Source 是 GitHub Actions。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="roles">
+      <div class="shell">
+        <div class="section-head">
+          <p class="section-kicker">Roles & permissions</p>
+          <h2 class="section-title">先说清谁能改什么，<br>再谈一起写什么。</h2>
+        </div>
+        <div class="grid-3">
+          <article class="guide-card" id="learner">
+            <p class="role-label" style="color:var(--orange);">For learners</p>
+            <h3>学员：只改自己的页面与素材</h3>
+            <p>复制模板，建立 <code>students/&lt;handle&gt;.html</code> 和 <code>assets/media/students/&lt;handle&gt;/</code>。每周更新自己的周记录、证据与项目进度。</p>
+            <p>可以修改自己的分支与 PR；不要直接改 <code>main</code>，不要改别人的文件，不要自行改安全边界或成绩规则。</p>
+            <a class="text-link" href="#workflow">查看提交流程 <span class="arrow" aria-hidden="true">→</span></a>
+          </article>
+          <article class="guide-card" id="team">
+            <p class="role-label" style="color:var(--orange);">For team leads</p>
+            <h3>组长：汇总，但不包办</h3>
+            <p>建立小组分支与看板；安排轮值记录员；在每个闸门前组织 15 分钟走查；把尚未解决的问题写成 Issue，而不是留在聊天记录里。</p>
+            <p>合并前核对：每个成员是否有可定位的贡献；接口变更是否通知了受影响的人；测试是否记录了失败与回归。</p>
+            <a class="text-link" href="templates/weekly-record.html">查看周志模板 <span class="arrow" aria-hidden="true">→</span></a>
+          </article>
+          <article class="guide-card" id="facilitator">
+            <p class="role-label" style="color:var(--orange);">For facilitators</p>
+            <h3>导师：管节奏、闸门与安全</h3>
+            <p>开课前确认设备、材料、预算、场地与安全规范；锁定 G0 目标指标；在 G0–G5 做阶段评审并记录结论；维护共享配置与模板。</p>
+            <p>建议为 <code>main</code> 开启分支保护，至少要求 1 次评审与 1 个状态检查。危险操作、设备授权与成绩认定始终由人负责。</p>
+            <a class="text-link" href="#publish">查看发布与检查 <span class="arrow" aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workflow">
+      <div class="shell">
+        <div class="section-head">
+          <p class="section-kicker">Git workflow</p>
+          <h2 class="section-title">一次 PR，只回答一个问题：<br>这一周的进展是什么？</h2>
+          <p class="section-desc">不要把所有周的内容攒成一次巨大提交。小步提交、尽早让人看见，才会得到有用的反馈。</p>
+        </div>
+        <div class="split-2">
+          <div>
+            <pre class="code-block" aria-label="学员每周 Git 流程示例"><span class="comment"># 1. 从最新 main 开分支</span>
+git switch main
+git pull
+git switch -c student/ada/w05
+
+<span class="comment"># 2. 只改自己的页面、素材与数据</span>
+<span class="comment">#    本地预览并运行检查</span>
+<span class="cmd">python</span> -m http.server 8000
+<span class="cmd">python</span> scripts\check_site.py
+
+<span class="comment"># 3. 提交并推送</span>
+git add students/ada.html assets/media/students/ada/
+git commit -m "docs(w05): ada add tolerance-test evidence"
+git push -u origin student/ada/w05
+
+<span class="comment"># 4. 在 GitHub 开 PR，填证据链接和阻塞项</span></pre>
+          </div>
+          <div class="guide-copy">
+            <h3>分支与 PR 约定</h3>
+            <ul>
+              <li>学员分支：<code>student/&lt;handle&gt;/w05</code>；小组周志分支：<code>team/&lt;group&gt;/w05</code>。</li>
+              <li>PR 标题：<code>[W05][ada] 公差试片与结构首件</code>；一页 PR 只解决一个周次或一个明确任务。</li>
+              <li>PR 描述至少包含：本周问题、做了什么、证据链接、已知阻塞、下一步。</li>
+              <li>至少 1 位同伴或助教评审；合并建议使用 Squash，保持历史清楚。</li>
+              <li>不要直接在 <code>main</code> 提交；不要用强制推送覆盖别人的提交。</li>
+            </ul>
+            <h3>遇到阻塞怎么办</h3>
+            <p>在截止前开 Issue，标题写 <code>[BLOCKER][ada] 设备预约不到，公差试片延期</code>，说明已尝试的方法、需要谁在何时支持、对后续交付的影响。不要用沉默代替延期申请。</p>
+          </div>
+        </div>
+        <div class="callout warn" style="margin-top:22px;"><span class="callout-mark">REVIEW</span><p><strong>默认提交截止：</strong>每周日 23:59（Asia/Shanghai），以课程组通知为准。请在每周固定时间前完成 PR；闸门评审放在阶段末周，而不是结课前一次性“补证”。</p></div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="structure">
+      <div class="shell">
+        <div class="section-head">
+          <p class="section-kicker">What lives where</p>
+          <h2 class="section-title">文件结构就是课程结构。</h2>
+          <p class="section-desc">入口页面负责叙事，数据文件负责重复出现的卡片，详情页负责真实内容，模板负责复制，文档负责规则。</p>
+        </div>
+        <div class="split-2">
+          <pre class="file-tree" aria-label="模板文件结构">FabMaker-Course-Template/
+├─ index.html                    # 首页
+├─ project.html                  # 主题项目大纲
+├─ requirements.html             # 学员必做与评价量规
+├─ guide.html                    # 本页：使用规范
+├─ students.html                 # 学员作品墙
+├─ records.html                  # 课程周志索引
+├─ 404.html                      # 404 页面
+├─ assets/
+│  ├─ css/                       # site + components + pages
+│  ├─ js/data.js                 # 课程内容单一真相源
+│  ├─ js/app.js                  # 导航与页面渲染
+│  ├─ img/                       # SVG 插图与图标
+│  └─ media/                     # 学员 / 记录上传的媒体
+├─ students/                     # 学员详情页
+├─ records/                      # 周志详情页
+├─ templates/                    # 可复制的两个 HTML 模板
+├─ docs/                         # 规范与内容大纲（Markdown）
+├─ scripts/check_site.py         # 本地 / CI 静态检查
+└─ .github/workflows/pages.yml   # GitHub Pages 发布</pre>
+          <div class="guide-copy">
+            <h3>三个“不要”</h3>
+            <ul>
+              <li>不要把大视频、原始相册或压缩包直接塞进 Git；先压缩，或放到有权限的外部存储并在页面留链接。</li>
+              <li>不要手动复制一堆重复的导航与页脚 HTML；导航、页脚和动态列表由 <code>app.js</code> 生成。</li>
+              <li>不要在多个地方改同一份课程数字。周期、阶段、必做项、学员卡片、周志列表优先改 <code>data.js</code>。</li>
+            </ul>
+            <h3>页面与数据的关系</h3>
+            <p><code>data.js</code> 决定首页卡片、项目阶段、必做清单、学员墙与周志列表；详情页（<code>students/*.html</code>、<code>records/*.html</code>）是真实长内容。新增学员或周志时，两处都要补：数据里加摘要卡片，目录里加详情页。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="standards">
+      <div class="shell">
+        <div class="section-head">
+          <p class="section-kicker">Content standards</p>
+          <h2 class="section-title">命名、链接与媒体：<br>让三个月后的自己找得到。</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table compact workflow-table">
+            <thead><tr><th scope="col">对象</th><th scope="col">约定</th><th scope="col">示例</th></tr></thead>
+            <tbody>
+              <tr><td><strong>学员详情页</strong></td><td><code>students/&lt;github-handle&gt;.html</code>，小写、连字符</td><td><code>students/lin-wei.html</code></td></tr>
+              <tr><td><strong>学员媒体</strong></td><td><code>assets/media/students/&lt;handle&gt;/</code>，周次开头、描述性命名</td><td><code>w04-laser-kerf-test-01.jpg</code></td></tr>
+              <tr><td><strong>周志详情</strong></td><td><code>records/week-NN.html</code>，NN 两位数字</td><td><code>records/week-05.html</code></td></tr>
+              <tr><td><strong>周志媒体</strong></td><td><code>assets/media/records/week-NN/</code></td><td><code>w05-power-up-wide.jpg</code></td></tr>
+              <tr><td><strong>分支</strong></td><td><code>student/&lt;handle&gt;/wNN</code> 或 <code>team/&lt;group&gt;/wNN</code></td><td><code>student/ada/w05</code></td></tr>
+              <tr><td><strong>提交信息</strong></td><td><code>类型(wNN): 谁做了什么</code>，类型可用 docs / feat / fix / media</td><td><code>docs(w05): ada add tolerance-test evidence</code></td></tr>
+              <tr><td><strong>PR 标题</strong></td><td><code>[WNN][handle] 本周一句话成果</code></td><td><code>[W05][ada] 公差试片与结构首件</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-2" style="margin-top:24px;">
+          <article class="guide-card"><h3>媒体与体积</h3><p>图片长边 1600–2000 px，优先 JPG / WebP，单张 ≤800 KB；视频 720p、30–90 秒、单文件 ≤50 MB，优先 MP4 / WebM。保留原始素材在课程组指定的位置，不把原始 4K 视频直接提交进仓库。</p><p>页面加载不应依赖外部图床或 CDN。外链需要说明访问权限，链接失效时要有本地替代。</p></article>
+          <article class="guide-card"><h3>链接与标题</h3><p>站内链接用相对路径，例如 <code>../requirements.html</code>；从根目录页面用 <code>requirements.html</code>。不要使用以 <code>/</code> 开头的绝对路径，否则项目型 GitHub Pages 会跳到域名根目录。</p><p>页面 <code>&lt;title&gt;</code>、唯一 <code>&lt;h1&gt;</code>、图片 <code>alt</code>、视频字幕或文字说明都是最低可访问性要求。颜色不能是唯一的信息载体。</p></article>
+          <article class="guide-card"><h3>版本与失败记录</h3><p>保留失败版本、参数与被否决的方案。不要静默删掉历史；标注“已废弃 / 被替代”并链接到新版本，写清改动依据。</p><p>只记录最终成功结果，会让别人误以为一次就做对，也让你失去最有价值的学习证据。</p></article>
+          <article class="guide-card"><h3>许可与署名</h3><p>使用他人图片、代码、模型或教程时，必须署名、标注来源与许可，并确认允许再利用。AI 生成的图像 / 代码同样要说明生成方式与人工修改。</p><p>模板代码以 MIT 许可提供；课程内容、学员作品与第三方素材的许可以各自声明为准。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="privacy">
+      <div class="shell">
+        <div class="section-head">
+          <p class="section-kicker">People first</p>
+          <h2 class="section-title">公开记录，不等于公开一切。</h2>
+          <p class="section-desc">站点是公开页面。学员姓名、头像、联系方式、未成年人影像与作品许可必须事先确认；不确定时，用代号、局部照片或只放链接。</p>
+        </div>
+        <div class="do-dont">
+          <article class="do">
+            <h3><span aria-hidden="true">✓</span>建议这样做</h3>
+            <ul>
+              <li>使用学员自己选择的展示名与经过同意的头像 / 首字母。</li>
+              <li>发布前让学员确认自己的页面、照片、视频与个人信息。</li>
+              <li>展示实验数据时，去掉与学习无关的个人信息与位置细节。</li>
+              <li>用 Issue / PR 讨论公开可见的内容；敏感问题走课程组私下渠道。</li>
+              <li>为每个页面指定负责人，并定期检查外链与失效媒体。</li>
+            </ul>
+          </article>
+          <article class="dont">
+            <h3><span aria-hidden="true">×</span>不要这样做</h3>
+            <ul>
+              <li>把 GitHub 令牌、Wi-Fi 密码、充电器序列号或实验室门禁信息提交进仓库。</li>
+              <li>未经同意发布未成年人可识别人脸、姓名、学校、住址或联系信息。</li>
+              <li>把别人的作品、过程照片或测试数据写进自己的页面。</li>
+              <li>为了让页面“更好看”而修改或补拍与实际不符的证据。</li>
+              <li>用截图替代可编辑源文件，或用外部链接替代必要的本地交付物。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ai">
+      <div class="shell">
+        <div class="section-head">
+          <p class="section-kicker">AI & tools</p>
+          <h2 class="section-title">可以借助 AI，<br>但结论必须由现实签字。</h2>
+          <p class="section-desc">允许用 AI 帮你理解、生成候选方案和排错；不允许用它替代测量、伪造结果或绕过安全判断。所有关键产出都要经过你自己的复核。</p>
+        </div>
+        <div class="ai-policy">
+          <div>
+            <h3>可以用</h3>
+            <ul>
+              <li>需求梳理、术语解释、代码 / 结构方案草拟。</li>
+              <li>查错线索、测试用例建议、文档翻译与排版。</li>
+              <li>对现有设计做风险检查，再经真实工具验证。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>必须在页面写清</h3>
+            <ul>
+              <li>用了什么工具或模型、哪一天、用在哪个交付物。</li>
+              <li>哪些部分是生成的，哪些经过你修改。</li>
+              <li>你如何验证：实测、编译、仿真、评审或实物检查。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>绝对不要</h3>
+            <ul>
+              <li>伪造测量、照片、日志、引用或“已验证”的结论。</li>
+              <li>让 AI 生成未核实的引脚、尺寸、电气参数并直接制造。</li>
+              <li>绕过设备培训、限流、急停、门联锁或导师审批。</li>
+              <li>把隐私数据、他人未公开资料上传到外部模型。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="disclosure-snippet" aria-label="AI 使用声明示例">AI 使用声明：
+工具 / 模型：____________________　日期：____________
+用途：□ 需求梳理　□ 代码 / CAD 辅助　□ 文档润色　□ 调试建议　□ 其他：________
+我修改或核对了什么：______________________________________________
+我如何验证：□ 编译 / 仿真　□ 仪表测量　□ 实物测试　□ 导师 / 同伴评审
+未验证的风险 / 已知限制：__________________________________________</div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="edit">
+      <div class="shell">
+        <div class="section-head">
+          <p class="section-kicker">Editing map</p>
+          <h2 class="section-title">改哪里，先看这张表。</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table compact">
+            <thead><tr><th scope="col">想改什么</th><th scope="col">修改文件</th><th scope="col">注意</th></tr></thead>
+            <tbody>
+              <tr><td>课程名称、仓库链接、默认截止时间</td><td><code>assets/js/data.js</code> → meta</td><td>课程名还会出现在导航、页脚与标题中，需同步检查页面 title。</td></tr>
+              <tr><td>首页数字、阶段卡片、必做卡片、学员墙与周志列表</td><td><code>assets/js/data.js</code> 对应数组</td><td>改完刷新页面；不要在其他 HTML 里重复写同一份动态卡片。</td></tr>
+              <tr><td>首页主标题、各段介绍、角色入口</td><td><code>index.html</code></td><td>保持唯一 h1；段落中不要写死会变化的统计数字。</td></tr>
+              <tr><td>主题项目的目标、范围与安全说明</td><td><code>project.html</code> 与 <code>docs/02-theme-outline.md</code></td><td>两处应保持一致；性能数值须标注是目标还是实测。</td></tr>
+              <tr><td>D1–D8、权重与结课线</td><td><code>data.js</code> 的 deliverables / rubric 与 <code>docs/01-usage-guide.md</code></td><td>数据页与文档同步；正式考核口径以课程组通知为准。</td></tr>
+              <tr><td>真实学员作品集</td><td>复制 <code>templates/student-portfolio.html</code> 到 <code>students/&lt;handle&gt;.html</code></td><td>把模板横幅删掉；更新 data-root 以外的相对路径与所有示例数据。</td></tr>
+              <tr><td>真实每周记录</td><td>复制 <code>templates/weekly-record.html</code> 到 <code>records/week-NN.html</code></td><td>同步在 data.js 的 records 数组中加卡片，文件名、slug、标题要一致。</td></tr>
+              <tr><td>导航项目或页脚结构</td><td><code>assets/js/app.js</code> 的 NAV / mountChrome</td><td>每个页面的 data-root 决定相对路径；修改后要全站检查。</td></tr>
+              <tr><td>配色、字号与组件</td><td><code>assets/css/*.css</code></td><td>变量在 site.css 的 :root；改色后检查对比度与打印样式。</td></tr>
+              <tr><td>发布方式与检查</td><td><code>.github/workflows/pages.yml</code>、<code>scripts/check_site.py</code></td><td>Pages 的 Source 需选 GitHub Actions；检查脚本可接入其他 CI。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="publish">
+      <div class="shell split-2">
+        <div>
+          <p class="section-kicker">Publish & verify</p>
+          <h2 class="section-title">发布不是终点，<br>是下一次检查的起点。</h2>
+          <p class="section-desc">模板自带 GitHub Actions 发布工作流。把改动推到 <code>main</code> 后，Actions 会重新上传静态站点并发布到 Pages。</p>
+          <div class="quick-links">
+            <a href="https://github.com/FabMakerL/FabMakerL-FabMaker-Course-Templat" target="_blank" rel="noopener noreferrer">模板 GitHub 仓库 ↗</a>
+            <a href="https://fabacademy.org/2026/labs/chaihuo/" target="_blank" rel="noopener noreferrer">结构参考：Chaihuo 2026 ↗</a>
+          </div>
+        </div>
+        <div class="guide-copy">
+          <h3>发布前</h3>
+          <p>运行 <code>python scripts/check_site.py</code>；确认没有断链、锚点错误、失效的学员 / 周志 slug，也没有残留的示例个人数据。若你修改了模板结构，先用 <code>404.html</code> 页面手工检查返回路径。</p>
+          <h3>发布后</h3>
+          <p>用无痕窗口打开 Pages 地址，检查首页、主题项目、必做清单、至少一个学员页和一个周志页；在窄窗口（约 375 px）测试菜单与横向滚动；打印任意详情页检查是否可读。</p>
+          <h3>参考与许可</h3>
+          <p>信息结构参考 <a href="https://fabacademy.org/2026/labs/chaihuo/" target="_blank" rel="noopener noreferrer">Fab Academy 2026 · Chaihuo Makerspace</a> 的“主页 / 文档 / 学员作品集”组织方式。本模板没有复制其页面代码、学员图片或作品内容，也不表示与 Fab Academy 或 Chaihuo 存在官方合作。代码以 MIT 许可提供，内容许可由课程组确认。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="shell">
+        <div class="cta-panel">
+          <div>
+            <p class="eyebrow light"><span class="dot"></span>Ready when you are</p>
+            <h2>先把第一页放上去，<br>再慢慢把它做完整。</h2>
+            <p>完成比完美更重要，但“完成”必须有证据。现在回到学员主页模板，完成你的 D1。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-accent" href="templates/student-portfolio.html">打开学员主页模板 <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline-light" href="README.md">阅读仓库 README</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

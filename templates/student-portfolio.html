@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN" data-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[你的名字]｜学员作品集｜FabMaker</title>
+  <meta name="description" content="[一句话介绍你的方向、主责子系统与当前目标。]">
+  <meta name="theme-color" content="#f3eee4">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="student" data-nav="students">
+  <div id="siteHeader"></div>
+
+  <!--
+    使用方式：
+    1) 复制本文件到 students/<你的 GitHub handle>.html。
+    2) 把所有 [方括号内容] 替换成你的真实信息。
+    3) 删除 template-banner 提示与所有示例占位。
+    4) 在 assets/js/data.js 的 students 数组里增加一张卡片。
+    本模板必须放在 students/ 目录层级使用（data-root=".."），不要改变相对路径。
+  -->
+  <main id="main">
+    <section class="student-banner accent-orange">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span aria-hidden="true">/</span><a href="../students.html">学员作品</a><span aria-hidden="true">/</span><span>[你的名字]</span></nav>
+        <div class="student-banner-grid">
+          <div>
+            <div class="student-banner-id">
+              <span class="avatar avatar-xl accent-orange" aria-hidden="true">YOU</span>
+              <div>
+                <h1>[你的名字 / 代号]</h1>
+                <p class="student-banner-role">[主责角色] · [方向] · W[当前周次]</p>
+              </div>
+            </div>
+            <p class="page-lead">“[一句你希望别人先了解你的话。]”</p>
+            <div class="tag-row">
+              <span class="tag orange">[关键字 1]</span>
+              <span class="tag">[关键字 2]</span>
+              <span class="tag">[关键字 3]</span>
+              <span class="tag green">进行中</span>
+            </div>
+          </div>
+          <aside class="student-banner-side">
+            <h2 class="aside-title">This week at a glance</h2>
+            <div class="mini-meta">
+              <div><span>当前周次</span><strong>W[XX]</strong></div>
+              <div><span>课程进度</span><strong>[XX]%</strong></div>
+              <div><span>主责子系统</span><strong>[填写]</strong></div>
+              <div><span>下一闸门</span><strong>[G? / 名称]</strong></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="detail-shell">
+      <div class="shell detail-grid">
+        <div class="detail-main">
+          <div class="template-banner"><strong>可复制模板</strong><span>使用前请删除本提示。复制本文件到 <code>students/&lt;你的 GitHub handle&gt;.html</code>，并只保留属于你的真实内容。</span></div>
+
+          <section class="detail-section" id="about">
+            <p class="detail-kicker">01 / About this portfolio</p>
+            <h2>[用一个具体句子，说明你正在解决什么问题。]</h2>
+            <p>[写清你的关注点、目前做到哪一步、为什么选择这个方向。避免只写“我学到了很多”。]</p>
+            <p>[写一条你希望下周能回答的问题，保持记录有连续性。]</p>
+            <div class="quote-panel"><p>“[你的设计 / 工程原则，或一句对自己作品的提醒。]”</p><cite>— [署名 / 日期]</cite></div>
+          </section>
+
+          <section class="detail-section" id="focus">
+            <p class="detail-kicker">02 / My subsystem</p>
+            <h2>主责子系统：[子系统名称]</h2>
+            <div class="grid-2">
+              <article class="guide-card">
+                <h3>我负责的范围</h3>
+                <ul class="checklist">
+                  <li>[负责内容 1：具体到可交付的模块或文件]</li>
+                  <li>[负责内容 2]</li>
+                  <li>[负责内容 3]</li>
+                  <li>[负责内容 4]</li>
+                </ul>
+              </article>
+              <article class="guide-card">
+                <h3>接口与协作</h3>
+                <ul class="checklist">
+                  <li>[你依赖谁提供什么，何时确认]</li>
+                  <li>[别人依赖你提供什么，何时确认]</li>
+                  <li>[接口变更怎样通知]</li>
+                  <li>[当前未解决的接口问题]</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <section class="detail-section" id="log">
+            <p class="detail-kicker">03 / Weekly notes</p>
+            <h2>每周记录：我怎样一步步走到这里</h2>
+            <ol class="timeline">
+              <li class="timeline-item">
+                <span class="timeline-date">W[XX] · [YYYY-MM-DD]</span>
+                <div class="timeline-card">
+                  <h3>[本周最有信息量的一件事]</h3>
+                  <p>[写清意图、做法、证据与修正。关键数据请链接到 D 交付或周志详情。]</p>
+                  <div class="tag-row"><span class="tag">[标签 1]</span><span class="tag">[标签 2]</span><span class="tag yellow">[证据类型]</span></div>
+                </div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">W[XX] · [YYYY-MM-DD]</span>
+                <div class="timeline-card">
+                  <h3>[上一次的关键进展或失败]</h3>
+                  <p>[保留失败与修正，而不是只写成功结果。]</p>
+                  <div class="tag-row"><span class="tag">[标签]</span></div>
+                </div>
+              </li>
+            </ol>
+            <p class="small muted">建议每周至少新增一条；本页较长时，可把完整周记链接到 <code>records/</code> 中的课程周志，这里保留摘要与链接。</p>
+          </section>
+
+          <section class="detail-section" id="work">
+            <p class="detail-kicker">04 / Artifacts</p>
+            <h2>作品与文件</h2>
+            <div class="artifact-grid">
+              <a class="artifact-card" href="#">
+                <div class="artifact-cover orange"><span class="cover-glyph">CAD</span></div>
+                <div class="artifact-info"><span class="artifact-type">源文件 / 下载</span><h3>[作品 1]</h3><p>[一两句说明：它是什么、版本、怎么打开。]</p></div>
+              </a>
+              <a class="artifact-card" href="#">
+                <div class="artifact-cover green"><span class="cover-glyph">PCB</span></div>
+                <div class="artifact-info"><span class="artifact-type">制造文件 / 查看</span><h3>[作品 2]</h3><p>[一两句说明：材料、工艺、关键参数。]</p></div>
+              </a>
+              <a class="artifact-card" href="#">
+                <div class="artifact-cover blue"><span class="cover-glyph">SRC</span></div>
+                <div class="artifact-info"><span class="artifact-type">代码 / 演示</span><h3>[作品 3]</h3><p>[一两句说明：运行方式、依赖与已知限制。]</p></div>
+              </a>
+            </div>
+            <p class="table-caption">把上面的 <code>href="#"</code> 换成真实链接；如果暂时没有文件，先删掉卡片，不要保留空链接。</p>
+          </section>
+
+          <section class="detail-section" id="evidence">
+            <p class="detail-kicker">05 / Evidence</p>
+            <h2>证据</h2>
+            <div class="evidence-grid">
+              <figure class="figure-slot">
+                <div class="figure-space"><div><strong>PHOTO / [画面内容]</strong><span>[替换为：真实照片本身，并用 alt 描述其内容。]</span></div></div>
+                <figcaption>[图注：谁、何时、在什么条件下、显示了什么。]</figcaption>
+              </figure>
+              <figure class="figure-slot">
+                <div class="figure-space"><div><strong>READING / [读数或日志]</strong><span>[替换为：仪表读数、串口日志或测试截图。]</span></div></div>
+                <figcaption>[图注：仪器、量程、原始读数与判定。]</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="detail-section" id="next">
+            <p class="detail-kicker">06 / Next</p>
+            <h2>下一步</h2>
+            <ul class="checklist todo">
+              <li>[下一步动作 1：动词开头，能被检查]</li>
+              <li>[下一步动作 2，含负责人与截止点]</li>
+              <li>[当前阻塞与需要的支持]</li>
+            </ul>
+          </section>
+
+          <section class="detail-section" id="ai">
+            <p class="detail-kicker">07 / AI &amp; tools</p>
+            <h2>AI 与工具使用声明</h2>
+            <div class="disclosure-snippet">AI 使用声明：
+工具 / 模型：____________________　日期：____________
+用途：□ 需求梳理　□ 代码 / CAD 辅助　□ 文档润色　□ 调试建议　□ 未使用
+我修改或核对的内容：______________________________________________
+我如何验证：□ 编译 / 仿真　□ 仪表测量　□ 实物测试　□ 导师 / 同伴评审
+未验证的风险 / 已知限制：__________________________________________</div>
+          </section>
+        </div>
+
+        <aside class="detail-aside" aria-label="学员信息与页面导航">
+          <section class="profile-card">
+            <div class="profile-head">
+              <span class="avatar avatar-xl accent-orange" aria-hidden="true">YOU</span>
+              <div><h2 class="profile-name">[你的名字]</h2><p class="profile-role">[主责角色]</p></div>
+            </div>
+            <p class="profile-quote">“[一句简短的个人原则。]”</p>
+            <div class="progress-ring" style="--p:0;" role="progressbar" aria-label="课程进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="ring-center"><strong>[XX]%</strong><small>W[XX] / 12</small></div>
+            </div>
+            <p class="ring-caption">请按真实完成情况更新，不要虚报。</p>
+          </section>
+          <nav class="aside-card soft" aria-label="页面目录">
+            <h2 class="aside-title">本页目录</h2>
+            <div class="aside-nav">
+              <a href="#about">01 / 我在做什么</a>
+              <a href="#focus">02 / 主责子系统</a>
+              <a href="#log">03 / 每周记录</a>
+              <a href="#work">04 / 作品与文件</a>
+              <a href="#evidence">05 / 证据</a>
+              <a href="#next">06 / 下一步</a>
+              <a href="#ai">07 / AI 声明</a>
+            </div>
+          </nav>
+          <section class="aside-card soft">
+            <h2 class="aside-title">相关入口</h2>
+            <ul class="aside-list">
+              <li><a href="../requirements.html">学员必做 D1–D8</a></li>
+              <li><a href="../project.html">主题项目大纲</a></li>
+              <li><a href="../records.html">课程记录</a></li>
+              <li><a href="../guide.html#workflow">Git 提交流程</a></li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

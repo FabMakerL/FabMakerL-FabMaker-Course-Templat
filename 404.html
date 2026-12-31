@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页面走丢了｜FabMaker 课程模板</title>
+  <meta name="description" content="FabMaker 课程模板 404 页面。">
+  <meta name="theme-color" content="#f3eee4">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <style>
+    :root { --paper:#f3eee4; --ink:#15211c; --orange:#ed5a2b; --yellow:#dfe75c; --display:Georgia,"Songti SC","STSong","Noto Serif SC",serif; --sans:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; --mono:"Cascadia Code",Consolas,monospace; }
+    * { box-sizing: border-box; }
+    body { display:grid; min-height:100vh; margin:0; place-items:center; padding:28px; color:var(--ink); background-color:var(--paper); background-image:radial-gradient(rgba(21,33,28,.1) .7px,transparent .7px); background-size:18px 18px; font-family:var(--sans); line-height:1.65; }
+    main { width:min(640px,100%); text-align:center; }
+    .mark { display:grid; width:62px; height:62px; margin:0 auto 27px; place-items:center; color:var(--yellow); background:var(--ink); border-radius:17px 17px 17px 5px; font-family:var(--display); font-size:2rem; font-weight:700; transform:rotate(-4deg); }
+    .code { display:block; margin-bottom:14px; color:var(--orange); font-family:var(--mono); font-size:.73rem; font-weight:700; letter-spacing:.1em; }
+    h1 { margin:0 0 16px; font-family:var(--display); font-size:clamp(2.6rem,8vw,5rem); font-weight:600; letter-spacing:-.06em; line-height:1; }
+    p { max-width:490px; margin:0 auto 27px; color:#4d5f56; }
+    .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:11px; }
+    a { display:inline-flex; min-height:46px; align-items:center; justify-content:center; padding:10px 19px; color:var(--ink); border:1.5px solid var(--ink); border-radius:999px; font-size:.9rem; font-weight:700; text-decoration:none; transition:transform .18s ease,box-shadow .18s ease; }
+    a:hover { color:var(--ink); transform:translate(-2px,-2px); box-shadow:4px 4px 0 var(--ink); }
+    a.primary { color:var(--paper); background:var(--ink); }
+    a.primary:hover { background:var(--yellow); }
+    small { display:block; margin-top:24px; color:#66766d; font-family:var(--mono); font-size:.66rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">F</div>
+    <span class="code">404 / PAGE NOT FOUND</span>
+    <h1>这一页，<br>还没被造出来。</h1>
+    <p>链接可能已经改名、被移走，或者本来就不存在。回到课程首页，或者把地址交给课程组检查。</p>
+    <div class="actions">
+      <a class="primary" href="./" data-home>返回课程首页 →</a>
+      <a href="./students.html" data-home-page="students.html">查看学员作品墙</a>
+    </div>
+    <small>FabMaker Course Template · 404</small>
+  </main>
+  <script>
+    (function () {
+      var parts = window.location.pathname.split("/").filter(Boolean);
+      var isGitHubProject = /\.github\.io$/i.test(window.location.hostname) && parts.length > 0;
+      var base = isGitHubProject ? "/" + parts[0] + "/" : "./";
+      document.querySelectorAll("[data-home]").forEach(function (link) { link.href = base; });
+      document.querySelectorAll("[data-home-page]").forEach(function (link) { link.href = base + link.getAttribute("data-home-page"); });
+    })();
+  </script>
+</body>
+</html>

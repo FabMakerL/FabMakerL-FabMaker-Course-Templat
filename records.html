@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN" data-root=".">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>课程记录｜FabMaker 课程模板</title>
+  <meta name="description" content="FabMaker 课程周志：小组轮值记录的现场问题、过程、数据、失败与下一步。">
+  <meta name="theme-color" content="#f3eee4">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="records">
+  <div id="siteHeader"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><span>课程记录</span></nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="eyebrow"><span class="dot"></span>Field notes / Weekly logs</p>
+            <h1>把课堂现场，<br>留在<em>时间</em>里。</h1>
+            <p class="page-lead">这里记录课程与小组的“现场笔记”：本周想回答什么问题、怎样做的、数据是什么、哪里失败了、下一周准备怎么改。个人主页记录“我的进展”，课程记录沉淀“我们共同的发现”。</p>
+          </div>
+          <aside class="page-hero-aside">
+            <p class="eyebrow"><span class="dot"></span>How to read</p>
+            <p>一条好记录，应该让没来上课的人也能看懂发生了什么。</p>
+            <p class="aside-note">建议由小组轮值记录员撰写，但每位成员都要在 PR 中补充自己的证据链接。示例记录中的数据均为格式演示，不是实测结果。</p>
+            <div class="tag-row" style="margin-top:14px;"><a class="tag orange" href="templates/weekly-record.html" style="text-decoration:none;">复制每周记录模板 →</a></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="logs">
+      <div class="shell">
+        <div class="section-head row">
+          <div>
+            <p class="section-kicker">The logbook</p>
+            <h2 class="section-title">按时间倒序，读一次真实的推进。</h2>
+            <p class="section-desc">点击一条记录查看完整过程。示例仅展示结构与写法；请替换成你们的真实周志、照片、数据与反思。</p>
+          </div>
+          <a class="text-link" href="requirements.html#weekly">查看每周节奏 <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="record-list" id="records-list"></div>
+        <div class="home-signoff">
+          <p>标签建议从“需求 / 结构 / 切割 / 打印 / 电子 / 嵌入式 / 集成 / 测试 / 交付”中选取，避免一人一套命名。</p>
+          <a class="text-link" href="guide.html#standards">查看命名规范 <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="anatomy">
+      <div class="shell">
+        <div class="section-head">
+          <p class="section-kicker">Anatomy of a log</p>
+          <h2 class="section-title">一篇合格的周志，<br>至少回答这四个问题。</h2>
+        </div>
+        <div class="rhythm-grid">
+          <article class="rhythm-step reveal"><span class="step-label">01 / WHY</span><h3>想验证什么？</h3><p>把本周的目标写成一个可以被证明或推翻的问题，而不是一串活动清单。</p></article>
+          <article class="rhythm-step reveal"><span class="step-label">02 / HOW</span><h3>具体怎么做的？</h3><p>写清材料、设备、参数、接线、代码版本与关键步骤，让别人能重复或指出问题。</p></article>
+          <article class="rhythm-step reveal"><span class="step-label">03 / WHAT</span><h3>得到了什么？</h3><p>照片、视频、串口日志、仪表读数与失败现象。结论要由这些证据支撑。</p></article>
+          <article class="rhythm-step reveal"><span class="step-label">04 / NEXT</span><h3>下一步怎么改？</h3><p>写出修正假设、负责人、验证方法；未解决问题要明确标成“阻塞”而不是悄悄略过。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="shell">
+        <div class="cta-panel">
+          <div>
+            <p class="eyebrow light"><span class="dot"></span>Write the next one</p>
+            <h2>这周的记录，<br>轮到你写了。</h2>
+            <p>先复制模板，再按“为什么—怎么做—结果—下一步”填写。不要等一切都做完才写，过程本身就是交付物。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-accent" href="templates/weekly-record.html">打开每周记录模板 <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline-light" href="guide.html#workflow">查看 Git 提交步骤</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

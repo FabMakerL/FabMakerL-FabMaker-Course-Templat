@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN" data-root=".">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>主题项目大纲｜火星探测车 ARES-1｜FabMaker</title>
+  <meta name="description" content="FabMaker 主题项目 ARES-1 教学版：主题定位、目标指标、六阶段大纲、12 周节奏、状态机、系统架构与范围红线。">
+  <meta name="theme-color" content="#f3eee4">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="project">
+  <div id="siteHeader"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><span>主题项目</span></nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="eyebrow"><span class="dot"></span>Theme 01 / ARES-1 Teaching Rover</p>
+            <h1>一台探测车，<br>六个阶段，<em>很多个</em><br>必须回答的问题。</h1>
+            <p class="page-lead">主题项目不是“照着教程装一台车”。它是一条贯穿需求、结构、电子、嵌入式、界面、集成与测试的主线：每个知识模块都要回到同一个问题——怎样让这台车在真实房间里安全地跑起来，并且让别人也能复现。</p>
+            <div class="quick-links" aria-label="本页导航">
+              <a href="#specs">目标基线</a>
+              <a href="#outline">六阶段大纲</a>
+              <a href="#schedule">12 周节奏</a>
+              <a href="#states">状态机</a>
+              <a href="#architecture">系统架构</a>
+              <a href="#scope">范围红线</a>
+              <a href="#safety">安全规范</a>
+            </div>
+          </div>
+          <aside class="page-hero-aside">
+            <p class="eyebrow"><span class="dot"></span>Project brief</p>
+            <p>火星探测车 ARES-1（教学版）</p>
+            <p class="aside-note">室内硬质地面 · 四轮差速 · 浏览器遥控 · 前视云台 · 前向障碍停车<br>建议 3–5 人 / 组，完成 1 台样机；每人主责至少 1 个子系统。</p>
+            <div class="tag-row" style="margin-top:15px;">
+              <span class="tag orange">12 周建议</span>
+              <span class="tag green">6 个闸门</span>
+              <span class="tag blue">8 项个人必做</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="positioning">
+      <div class="shell split-2">
+        <div>
+          <p class="section-kicker">Why this project</p>
+          <h2 class="section-title">把“做中学”变成<br>“做—测—记—改”。</h2>
+        </div>
+        <div class="guide-copy">
+          <p>ARES-1 是一台面向室内硬质地面的<strong>教学级四轮差速探测车</strong>。学员用手机或电脑浏览器遥控巡游，通过前视两轴云台观察前方，在即将碰到障碍时自动停车并锁存，再通过 OLED 与网页看到当前状态。</p>
+          <p>它刻意不做航天级可靠性，也不做自主导航或六轮摇臂悬挂。选择这个尺度，是为了让一台样机同时覆盖 FabMaker 课程的核心工艺，又能在 12 周内完成真实的装配与测试闭环。</p>
+          <div class="callout warn" style="margin-top:24px;"><span class="callout-mark">NOTE</span><p><strong>模板口径：</strong>本页的尺寸、性能和成本是 ARES-1 的首版目标，来自项目前期的需求基线，用作课程样例。开课前请由导师按设备、材料、课时和当地安全规范重新确认并冻结，不能把目标值当作实测结果。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="specs">
+      <div class="shell">
+        <div class="section-head">
+          <p class="section-kicker">Target baseline</p>
+          <h2 class="section-title">先定可验收的目标，<br>再决定怎样设计。</h2>
+          <p class="section-desc">每一条都要能被测量、拍照或通过测试步骤复核。没有达到时，记录真实数值与原因，不能把“差不多”写成“通过”。</p>
+        </div>
+        <div class="kpi-grid">
+          <article class="kpi reveal"><span>场地 / terrain</span><strong>室内硬质平整地面</strong><p>目标通过 ≤10 mm 硬质门槛与短毛地毯边缘；楼梯、涉水、长毛地毯与户外不纳入。</p></article>
+          <article class="kpi reveal"><span>包络 / envelope</span><strong>约 350 × 260 × 240 mm</strong><p>含电池、四轮与中位云台；偏差超过 10 mm 需在设计评审中说明并回退。</p></article>
+          <article class="kpi reveal"><span>质量 / mass</span><strong>目标 ≤3.5 kg</strong><p>含电池，不含外置充电器；超出时优先减重，不牺牲安全与可维护性。</p></article>
+          <article class="kpi reveal"><span>遥控 / link</span><strong>视距 15 m</strong><p>开阔室内无遮挡，遥控与实时画面同时可用；墙体、金属和 2.4 GHz 干扰会缩短距离。</p></article>
+          <article class="kpi reveal"><span>图传 / video</span><strong>640 × 480，目标 ≥8 fps</strong><p>浏览器内低延迟实时画面，首版不做音频与录制；达不到时报告实测并重新确认。</p></article>
+          <article class="kpi reveal"><span>续航 / endurance</span><strong>目标 ≥45 min</strong><p>满电、20–30°C，约一半时间低速巡游与一半时间待机，直到低电保护启动。</p></article>
+          <article class="kpi reveal"><span>电子预算 / BOM</span><strong>目标 ¥400–700</strong><p>含主控、摄像头、电机与驱动、电池与独立充电器、舵机、传感器、显示与 2 层 PCB；不含耗材、工具与运费。</p></article>
+          <article class="kpi reveal"><span>制造包络 / fabrication</span><strong>FDM ≤180³ mm · 切割板 ≤300 × 200 mm</strong><p>关键结构按 180 × 180 × 180 mm 保守分件；如采用 3 mm 木板 / 亚克力，需落在单张预算内。</p></article>
+          <article class="kpi reveal"><span>成本边界 / safety</span><strong>超预算与安全项先评审</strong><p>不得为压成本使用无保护电池、无保险丝供电或来路不明的充电器。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="outline">
+      <div class="shell">
+        <div class="section-head">
+          <p class="section-kicker">Project outline</p>
+          <h2 class="section-title">六阶段大纲：<br>每一段都要交出下一段能用的东西。</h2>
+          <p class="section-desc">阶段不是章节目录，而是有输入、有产出、有闸门的工作包。闸门没有通过时，先记录问题和补救动作，再决定是否带着已知风险进入下一阶段。</p>
+        </div>
+        <div id="project-phases"></div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="schedule">
+      <div class="shell">
+        <div class="section-head">
+          <p class="section-kicker">Twelve-week rhythm</p>
+          <h2 class="section-title">12 周建议节奏</h2>
+          <p class="section-desc">每周一个模块、一个最低产出。课程可以按实际课时合并或拆分；请保留阶段闸门与个人交付，不要把 12 周机械地理解成 12 次讲座。</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only" style="position:absolute;left:-9999px;">12 周课程模块与产出</caption>
+            <thead>
+              <tr><th scope="col">周次</th><th scope="col">模块</th><th scope="col">本周要解决的问题</th><th scope="col">最低产出</th><th scope="col">关联交付</th></tr>
+            </thead>
+            <tbody id="project-modules"></tbody>
+          </table>
+        </div>
+        <div class="home-signoff">
+          <p>建议每周固定一次线下答疑 / 工艺时间，一次 15 分钟小组走查；闸门评审放在阶段最后一周。</p>
+          <a class="text-link" href="records.html">查看课程周志示例 <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="states">
+      <div class="shell">
+        <div class="section-head">
+          <p class="section-kicker">Safety state machine</p>
+          <h2 class="section-title">把“停下来”<br>写进状态机，而不是写在墙上的标语。</h2>
+          <p class="section-desc">首版参考状态机只有 5 个状态。它的价值不在于复杂，而在于每条进入与退出条件都能在代码和测试里找到对应。</p>
+        </div>
+        <div class="state-grid">
+          <article class="state-card reveal"><span class="state-code">S0</span><h3 class="state-name">自检<small>SELF_CHECK</small></h3><p>上电或复位后检查电池、测距、保险杠、驱动、显示与摄像头；电机输出禁止。</p></article>
+          <article class="state-card reveal"><span class="state-code">S1</span><h3 class="state-name">待命<small>STANDBY</small></h3><p>自检通过但保持未解锁。网页、图传、OLED 与云台可用，等待操作者显式解锁。</p></article>
+          <article class="state-card reveal"><span class="state-code">S2</span><h3 class="state-name">行驶<small>DRIVE</small></h3><p>左右两侧差速驱动；摇杆松手即停；持续监控前方测距、链路心跳、电池与故障。</p></article>
+          <article class="state-card hold reveal"><span class="state-code">S3</span><h3 class="state-name">障碍停车<small>HOLD</small></h3><p>前向测距低于阈值或保险杠触发时立即停机并锁存；禁止自动恢复行驶，必须人工复位。</p></article>
+          <article class="state-card fault reveal"><span class="state-code">S4</span><h3 class="state-name">故障保护<small>FAULT</small></h3><p>链路丢失、低电、自检失败或关键异常时电机与云台停止，页面保留故障原因供诊断。</p></article>
+        </div>
+        <div class="callout tip" style="margin-top:22px;"><span class="callout-mark">RULE</span><div><p><strong>三条不能被“优化”掉的规则：</strong>任何进入 DRIVE 的方式都必须经过人工解锁；任何 STOP / HOLD / FAULT 之后都不允许自动恢复行驶；遥控链路丢失或摇杆失焦必须让电机停止。</p><p>本页是教学样例，不是安全认证。真实设备必须由导师按实验室规范完成限流、防护和现场测试。</p></div></div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="architecture">
+      <div class="shell">
+        <div class="section-head">
+          <p class="section-kicker">Reference architecture</p>
+          <h2 class="section-title">先画清电源与信号，<br>再开始画线和布线。</h2>
+          <p class="section-desc">下面是 ARES-1 的参考架构，不是唯一答案。课程中允许替换为等价的处理器、摄像头、驱动或测距方案，但必须重新核对尺寸、供电、接口和带宽。</p>
+        </div>
+        <div class="grid-2">
+          <div>
+            <pre class="blueprint" aria-label="ARES-1 供电参考架构"><span class="hw">2S 18650 电池组 + BMS</span>
+  └─ 总开关 → 总保险丝
+       ├─ <span class="warn">电机驱动（左右两路）</span> ──→ 4 × 轮边减速电机
+       ├─ <span class="hw">5 V 舵机电源</span> ────────→ 2 × 云台舵机
+       └─ <span class="hw">逻辑电源 3.3 V</span> ──────→ 主控 / 测距 / OLED / 摄像头</pre>
+            <p class="table-caption">原则：大电流执行器不经过 3.3 V 逻辑稳压；每条电源轨有明确保护与去耦；电池在车外独立充电。</p>
+          </div>
+          <div class="grid-3" style="grid-template-columns:1fr;">
+            <article class="guide-card"><h3>控制与图传</h3><p>候选主控为带摄像头的 ESP32-S3 方案；车体自建本地热点与浏览器控制页，不依赖外网、云服务或专用 App。</p><span class="tag orange">候选，不锁定</span></article>
+            <article class="guide-card"><h3>感知与反馈</h3><p>前向 ToF 测距 + 前保险杠微动开关组成两条停车触发通道；0.96 英寸 I²C OLED 显示状态、电压、测距与地址。</p><span class="tag orange">候选，不锁定</span></article>
+            <article class="guide-card"><h3>结构与人机</h3><p>四轮差速底盘、前视两轴云台、可拆电池仓、可接触的 USB-C 烧录口；关键承载连接不依赖仅靠胶水固定。</p><span class="tag green">教学样机</span></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="scope">
+      <div class="shell">
+        <div class="section-head">
+          <p class="section-kicker">Scope guardrails</p>
+          <h2 class="section-title">把“不做”写清楚，<br>是对课程时间最大的尊重。</h2>
+          <p class="section-desc">范围会随着课堂讨论变化，但任何新增功能都必须回到 G0 / G4：它解决什么问题、由谁负责、如何测试、会影响哪条安全边界。</p>
+        </div>
+        <div class="scope-grid">
+          <article class="scope-card">
+            <h3><span aria-hidden="true">✓</span>本期要做</h3>
+            <ul class="scope-list">
+              <li>四轮差速 / 滑移转向底盘，左右两侧成对驱动。</li>
+              <li>室内浏览器遥控、前视两轴云台与低延迟图传。</li>
+              <li>前向测距与保险杠双通道停车，停车后锁存。</li>
+              <li>OLED 与网页状态显示，大 STOP、解锁与复位。</li>
+              <li>2 层 PCB、可更换总开关 / 保险丝与可拆电池仓。</li>
+              <li>设计源文件、制造包、BOM 与实测验收记录。</li>
+            </ul>
+          </article>
+          <article class="scope-card dont">
+            <h3><span aria-hidden="true">×</span>本期不做</h3>
+            <ul class="scope-list">
+              <li>六轮底盘、Rocker-Bogie 摇臂悬挂、机械臂或抓取机构。</li>
+              <li>SLAM、路径规划、视觉识别、AI 避障或自动回充。</li>
+              <li>360° 侧后防撞、云端控制、4G / 5G 或专用手机 App。</li>
+              <li>高清录制、音频、云台自动增稳和视频数据平台。</li>
+              <li>功能型太阳能充电、车内充电或无线充电。</li>
+              <li>户外、涉水、防尘、爬楼梯、量产认证与航天环境验证。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="safety">
+      <div class="shell split-2">
+        <div>
+          <p class="section-kicker">Safety first</p>
+          <h2 class="section-title">没有安全，<br>就没有“作品”。</h2>
+          <p class="section-desc">以下为课程级最低红线。进入工坊前，还需完成设备培训、导师授权与当次风险评估。</p>
+        </div>
+        <div>
+          <div class="callout danger"><span class="callout-mark">DANGER</span><div>
+            <p><strong>电气：</strong>首次通电必须使用可调限流电源，先确认极性和逻辑电源，再接电机与舵机；维修、焊接、接线前拔掉电池。</p>
+            <p><strong>电池：</strong>只使用带保护板的电池组与合规充电器，在车外按说明充电；禁止短接、反接、无人看管充电和车内充电。</p>
+            <p><strong>设备：</strong>激光、CNC、3D 打印与焊接必须按设备 SOP 操作；未经培训不得独立开机，不得绕过门联锁与防护。</p>
+            <p><strong>场地：</strong>只在地面测试并保持操作者在旁；失控时直接物理断电。避障、图传与软件 STOP 都不能替代物理断电。</p>
+          </div></div>
+          <div class="callout tip" style="margin-top:14px;"><span class="callout-mark">STOP</span><p>遇到异常发热、异味、冒烟、异响、失控或人员进入运动范围：<strong>先停下来、先断电、先保护人</strong>，再记录现象。不要为了拍到“成功视频”继续冒险。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="shell">
+        <div class="cta-panel">
+          <div>
+            <p class="eyebrow light"><span class="dot"></span>Your turn</p>
+            <h2>看懂大纲之后，<br>下一步是交出你的 D1。</h2>
+            <p>把“我会”写成“我做了什么”，再把证据放到自己的主页里。主题项目从第一周的个人学习契约开始，而不是从第一块打印件开始。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-accent" href="requirements.html">查看 8 项必做 <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline-light" href="templates/student-portfolio.html">复制学员主页模板</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
