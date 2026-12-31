@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>学员必做｜FabMaker 课程模板</title>
-  <meta name="description" content="FabMaker 学员必须完成的 8 项交付：交付内容、截止节点、提交证据、个人与团队责任、每周节奏、证据标准和建议评价量规。">
+  <title>学员必做 D1–D8｜FabMaker 20 周项目工作室</title>
+  <meta name="description" content="FabMaker 学员在 20 周里必须完成的 8 项交付：个人项目定义、设计制造、电子、嵌入式、集成测试、最终原型与持续更新的学习档案，以及证据规范和建议评价量规。">
   <meta name="theme-color" content="#f3eee4">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="stylesheet" href="assets/css/site.css">
@@ -22,11 +22,11 @@
           <div>
             <p class="eyebrow"><span class="dot"></span>Minimum viable evidence / D1–D8</p>
             <h1>八项必做，<br><em>没有旁观席。</em></h1>
-            <p class="page-lead">D1–D8 是所有学员的最低交付。它们不是八份互相独立的作业，而是一条越来越接近真实作品的证据链：先定义，再设计；先制造，再测试；先证明，再展示。</p>
+            <p class="page-lead">D1–D8 是所有学员在 20 周里的最低交付。它们不是八份互相独立的作业，而是一条越来越接近真实项目的证据链：先定义，再设计；先制造，再测试；先证明，再展示；最终留下一个可演示原型和一份持续更新的个人学习档案。</p>
             <div class="quick-links" aria-label="本页导航">
               <a href="#rules">完成标准</a>
               <a href="#deliverables">D1–D8</a>
-              <a href="#responsibility">个人 / 团队</a>
+              <a href="#responsibility">个人 / 同伴</a>
               <a href="#weekly">每周节奏</a>
               <a href="#evidence">证据规范</a>
               <a href="#rubric">评价量规</a>
@@ -35,7 +35,7 @@
           <aside class="page-hero-aside">
             <p class="eyebrow"><span class="dot"></span>Default rule</p>
             <p>每一项都必须有可打开的交付物与可复核的证据。没有提交证据，视为未完成。</p>
-            <p class="aside-note">建议提交截止：每周日 23:59（Asia/Shanghai），以课程组通知为准。<br>允许失败，不允许没有记录。</p>
+            <p class="aside-note">建议提交时间：每周线上课后，具体以课程组通知为准。<br>允许失败，不允许没有记录。</p>
           </aside>
         </div>
       </div>
@@ -52,7 +52,7 @@
           <article class="golden-rule reveal"><span>02 / REPRODUCIBLE</span><h3>别人能重做</h3><p>源文件、材料、参数、接线和步骤足以让同伴在同样条件下复现关键结果；已知限制与失败版本也留在记录里。</p></article>
           <article class="golden-rule reveal"><span>03 / EVIDENCED</span><h3>证据能说话</h3><p>照片、视频、日志、仪表读数或评审记录，能支撑页面上的结论。没有证据的“通过”，在评审里按未通过处理。</p></article>
         </div>
-        <div class="callout warn" style="margin-bottom:28px;"><span class="callout-mark">IMPORTANT</span><p>本页的 8 项、权重与结课线是模板默认值，不代表任何学校的正式学分政策。课程组应在开课前按课时、设备和考核要求调整并告知学员；涉及成绩、认证与安全授权时，以课程组正式通知为准。</p></div>
+        <div class="callout warn" style="margin-bottom:28px;"><span class="callout-mark">IMPORTANT</span><p>本页的 8 项与建议量规，是把 FabMaker 海报中的“每周主题任务 + 制作记录、最终留下可演示原型与持续更新的学习档案”落成可操作检查的模板。课程组可在开课前按项目、设备和考核要求调整，并告知学员；涉及成绩、认证与安全授权时，以课程组正式通知为准。</p></div>
         <div class="check-hint">
           <span>自检进度：<strong data-check-progress>0 / 8</strong>　勾选仅保存在当前浏览器，不上传、不计入正式成绩。</span>
           <button class="btn btn-small" type="button" id="reset-checks">重置自检</button>
@@ -65,7 +65,7 @@
         <div class="section-head" style="margin-top:28px;">
           <p class="section-kicker">The eight deliverables</p>
           <h2 class="section-title">D1–D8：每一项都写清<br>“交什么”和“拿什么证明”。</h2>
-          <p class="section-desc">带“截止节点”的是建议周次，不是固定日历日期。每项都需在个人主页或对应 PR 中给出可访问链接。</p>
+          <p class="section-desc">带“截止节点”的是 20 周课程节奏中的建议周次，不是固定日历日期。每项都需在个人主页或对应 PR 中给出可访问链接。</p>
         </div>
         <div class="deliverable-list" id="deliverables-list"></div>
       </div>
@@ -74,32 +74,32 @@
     <section class="section" id="responsibility">
       <div class="shell">
         <div class="section-head">
-          <p class="section-kicker">Individual × team</p>
-          <h2 class="section-title">小组可以共享一台样机，<br>但不能共享一份“没写名字”的贡献。</h2>
+          <p class="section-kicker">Individual × peer</p>
+          <h2 class="section-title">每个人都要有自己的项目，<br>也要有人帮你看清证据。</h2>
         </div>
         <div class="grid-2">
           <article class="guide-card">
             <h3>每个人都要独立完成的</h3>
             <ul class="checklist" style="margin-top:14px;">
-              <li>个人主页与每周记录：持续更新，不是结课前一次性补交。</li>
-              <li>D1–D8 全部交付：你可以和别人组队，但不能把某个 D 完全外包。</li>
-              <li>至少一个可独立演示的子系统，并说明自己的设计、实现与测试。</li>
+              <li>个人主页与每周制作记录：持续更新，不是结课前一次性补交。</li>
+              <li>D1–D8 全部交付：可以与他人协作，但不能把某个 D 完全外包。</li>
+              <li>一个与导师确认过范围的个人项目：从需求、设计、制造到测试都有你的参与与证据。</li>
               <li>自己的安全承诺、AI / 工具使用声明与复盘。</li>
-              <li>至少 1 次同伴 PR 互评，指出证据缺口或可复用经验。</li>
+              <li>最终留下一个可演示原型，以及一份持续更新的个人学习档案。</li>
             </ul>
           </article>
           <article class="guide-card">
-            <h3>小组一起完成的</h3>
+            <h3>同伴与导师提供的支持</h3>
             <ul class="checklist" style="margin-top:14px;">
-              <li>一台 ARES-1 教学样机的集成、联调与场景测试。</li>
-              <li>每周一条小组周志，由轮值记录员汇总，但成员各自补链接。</li>
-              <li>统一的接口、命名与版本约定，避免“拼在一起才发现不兼容”。</li>
-              <li>至少一次组内设计评审和一次安全复盘。</li>
-              <li>组级发布包，以及每位成员的贡献清单与证据引用。</li>
+              <li>导师在 G0 前与你确认个人项目范围、验收指标与安全边界。</li>
+              <li>同伴每周至少做 1 次页面 / PR 评审，指出证据缺口或可复用经验。</li>
+              <li>实验室制作按项目需要预约，并在安全指导下加工、装配与调试。</li>
+              <li>共同主题下可以结伴制作、共享工具与讨论，但成果要写清个人贡献。</li>
+              <li>每位学员仍需独立维护自己的主页、周记录、原型与学习档案。</li>
             </ul>
           </article>
         </div>
-        <div class="callout info" style="margin-top:22px;"><span class="callout-mark">TEAM</span><p><strong>推荐分组：</strong>3–5 人 / 组，角色可轮换，建议覆盖“系统与文档、结构、电子、嵌入式、集成测试”。角色是主责，不是边界；任何人都不得用“我只负责软件”跳过 D1–D8。</p></div>
+        <div class="callout info" style="margin-top:22px;"><span class="callout-mark">PROJECT</span><p><strong>课程以个人项目为主线。</strong>ARES-1 是共同主题的参考样例；你可以在导师确认下做完整样机，也可以聚焦底盘、云台、控制页、测距安全等可演示方向。不要把“同伴可以帮忙”理解为“个人交付可以缺席”。</p></div>
       </div>
     </section>
 
@@ -107,16 +107,16 @@
       <div class="shell">
         <div class="section-head">
           <p class="section-kicker">Weekly cadence</p>
-          <h2 class="section-title">把提交拆进每周，<br>结课前就不会靠“补交”。</h2>
-          <p class="section-desc">以下是一周内的建议节奏，不是唯一排法。关键是：关键动作发生时立刻留证据，而不是事后回想。</p>
+          <h2 class="section-title">每周：主题任务 + 制作记录。<br>全程：逐步推进个人项目。</h2>
+          <p class="section-desc">线上课每周一次；制作按项目需要预约到贵阳 WEBB LAB，现场交流按当期安排。以下是一周内的建议节奏，不是唯一排法。关键是：关键动作发生时立刻留证据，而不是事后回想。</p>
         </div>
         <div class="rhythm-grid">
-          <article class="rhythm-step reveal"><span class="step-label">OPEN / 周一</span><h3>对齐本周问题</h3><p>读本周任务，确认要验证的假设、需要的设备、安全与材料；把阻塞提前发到 Issue。</p></article>
-          <article class="rhythm-step reveal"><span class="step-label">MAKE / 过程中</span><h3>边做边留证据</h3><p>每次加工、接线、烧录与测试都留下时间、参数、环境和文件版本；失败也写进记录。</p></article>
-          <article class="rhythm-step reveal"><span class="step-label">SHARE / 周三前</span><h3>发一个可讨论的进度</h3><p>尽早提交进度 PR 或草稿页面，让同伴能看见你的接口、读数和问题，而不是最后才展示。</p></article>
-          <article class="rhythm-step reveal"><span class="step-label">CLOSE / 周日前</span><h3>完成 PR 并标记阻塞</h3><p>补齐交付物、证据和自检；请至少一位同伴或助教评审。未解决的问题写清下一步，不藏在页面里。</p></article>
+          <article class="rhythm-step reveal"><span class="step-label">BEFORE / 线上课前</span><h3>对齐本周主题任务</h3><p>理解本周主题与个人项目的关系，确认要验证的假设、要不要预约设备、需要什么安全与材料；把阻塞提前发到 Issue。</p></article>
+          <article class="rhythm-step reveal"><span class="step-label">MAKE / 制作过程中</span><h3>边做边留证据</h3><p>每次加工、接线、烧录与测试都留下时间、参数、环境和文件版本；失败也写进记录。</p></article>
+          <article class="rhythm-step reveal"><span class="step-label">SHARE / 制作之后</span><h3>发一个可讨论的进度</h3><p>尽早提交进度 PR 或草稿页面，让同伴能看见你的文件、读数和问题，而不是最后才展示。</p></article>
+          <article class="rhythm-step reveal"><span class="step-label">CLOSE / 线上课后</span><h3>完成 PR 并标记阻塞</h3><p>补齐交付物、证据和自检；请至少一位同伴或导师评审。未解决的问题写清下一步，不藏在页面里。</p></article>
         </div>
-        <p class="table-caption" style="margin-top:14px;">建议截止为每周日 23:59（Asia/Shanghai）；以课程组通知为准。</p>
+        <p class="table-caption" style="margin-top:14px;">建议提交时间：每周线上课后；现场制作与交流按预约及当期开放计划安排。具体截止以课程组通知为准。</p>
       </div>
     </section>
 
@@ -131,7 +131,7 @@
           <article class="guide-card"><h3>设计证据</h3><p>放源文件与版本，不只放截图。参数化模型、EDA 源文件、固件源码、测试脚本优先；导出的 STL、Gerber、PDF 是交付物，不是源文件的替代品。</p><p>写清关键尺寸、材料、工艺参数和修改原因，让下一篇记录能接上这一篇。</p></article>
           <article class="guide-card"><h3>过程证据</h3><p>照片至少有一张环境和一张细节；视频尽量连续、不剪辑关键过程。涉及设备加工时，应看见设备状态、材料与关键动作的对应关系。</p><p>不得用示意图冒充实物照片，也不得把别人的作品放成自己的过程。</p></article>
           <article class="guide-card"><h3>测试证据</h3><p>写清测试条件、仪器与量程、原始读数、判定标准与结论。失败、异常与未测项同样记录；不要只留下最高分的那一次。</p><p>仪表读数应和现象在同一段记录里对应，例如电源电压、电流限制与板卡状态。</p></article>
-          <article class="guide-card"><h3>协作证据</h3><p>每个 PR 都写清谁做了什么、谁评审、哪些地方改过。组级成果附个人贡献说明，并链接到具体提交、图纸、代码或测试记录。</p><p>使用 AI 生成或改写的部分，要声明工具、用途与验证方式，详见 <a href="guide.html#ai">AI 使用规范</a>。</p></article>
+          <article class="guide-card"><h3>协作证据</h3><p>每个 PR 都写清谁做了什么、谁评审、哪些地方改过。共同制作或共同展示的成果，附个人贡献说明，并链接到具体提交、图纸、代码或测试记录。</p><p>使用 AI 生成或改写的部分，要声明工具、用途与验证方式，详见 <a href="guide.html#ai">AI 使用规范</a>。</p></article>
         </div>
         <div class="callout tip" style="margin-top:22px;"><span class="callout-mark">MEDIA</span><p><strong>媒体文件建议：</strong>图片长边 1600–2000 px，单张 ≤800 KB；演示视频 720p、30–90 秒、单文件 ≤50 MB；更大的文件放外部链接并保留访问权限说明。不要提交密码、令牌、个人隐私或未经同意的可识别人脸。</p></div>
       </div>
@@ -150,7 +150,7 @@
             <tbody id="rubric-body"></tbody>
           </table>
         </div>
-        <div class="callout warn" style="margin-top:20px;"><span class="callout-mark">PASS</span><p><strong>模板默认结课条件：</strong>D1–D8 全部完成、无安全红线违规、综合评分 ≥60。若课程组采用不同标准，应在开课前书面说明并同步更新本页。安全违规按实验场所与课程规定单独处理，不能用分数抵消。</p></div>
+        <div class="callout warn" style="margin-top:20px;"><span class="callout-mark">PASS</span><p><strong>建议结课条件：</strong>D1–D8 全部完成、无安全红线违规、综合评分 ≥60。若课程组采用不同标准，应在开课前书面说明并同步更新本页。安全违规按实验场所与课程规定单独处理，不能用分数抵消。</p></div>
       </div>
     </section>
 

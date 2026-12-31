@@ -27,10 +27,11 @@
 
   const NAV = [
     { id: "home", label: "首页", href: "index.html" },
+    { id: "program", label: "课程体系", href: "program.html" },
     { id: "project", label: "主题项目", href: "project.html" },
     { id: "requirements", label: "学员必做", href: "requirements.html" },
     { id: "students", label: "学员作品", href: "students.html" },
-    { id: "records", label: "课程记录", href: "records.html" },
+    { id: "records", label: "制作记录", href: "records.html" },
     { id: "guide", label: "使用规范", href: "guide.html" }
   ];
 
@@ -47,7 +48,7 @@
           '<div class="shell header-inner">' +
             '<a class="brand" href="' + url("index.html") + '" aria-label="FabMaker 课程首页">' +
               '<span class="brand-mark" aria-hidden="true">F</span>' +
-              '<span class="brand-text"><strong>' + esc(DATA.meta.courseName) + '</strong><small>COURSE STUDIO</small></span>' +
+              '<span class="brand-text"><strong>' + esc(DATA.meta.courseName) + '</strong><small>WEBB LAB · WspaceTech</small></span>' +
             "</a>" +
             '<nav class="main-nav" id="mainNav" aria-label="主导航">' + links + "</nav>" +
             '<a class="nav-cta" href="' + url("guide.html#start") + '">开始使用 <span aria-hidden="true">↗</span></a>' +
@@ -66,15 +67,17 @@
             '<div class="footer-grid">' +
               "<div>" +
                 '<a class="footer-brand" href="' + url("index.html") + '"><span class="brand-mark" aria-hidden="true">F</span>' + esc(DATA.meta.courseName) + "</a>" +
-                '<p class="footer-statement">把课程现场变成可查阅、可验证、可复用的公开记录。先记录，再证明；先安全，再创造。</p>' +
+                '<p class="footer-statement">线上一起学，线下动手造。把每次主题任务、制作记录与项目迭代变成可查阅、可验证、可复用的公开档案。</p>' +
+                '<p class="footer-disclaimer">' + esc(DATA.meta.disclaimer) + "</p>" +
               "</div>" +
               "<div>" +
                 '<h2 class="footer-title">课程框架</h2>' +
                 '<div class="footer-links">' +
-                  '<a href="' + url("project.html") + '">主题项目大纲</a>' +
+                  '<a href="' + url("program.html") + '">课程体系与 21 项主题</a>' +
+                  '<a href="' + url("project.html") + '">主题项目样例</a>' +
                   '<a href="' + url("requirements.html") + '">学员必做清单</a>' +
                   '<a href="' + url("students.html") + '">学员作品墙</a>' +
-                  '<a href="' + url("records.html") + '">课程周志</a>' +
+                  '<a href="' + url("records.html") + '">制作记录</a>' +
                 "</div>" +
               "</div>" +
               "<div>" +
@@ -83,7 +86,7 @@
                   '<a href="' + url("guide.html#start") + '">5 分钟启动</a>' +
                   '<a href="' + url("guide.html#workflow") + '">Git 提交流程</a>' +
                   '<a href="' + url("templates/student-portfolio.html") + '">学员主页模板</a>' +
-                  '<a href="' + url("templates/weekly-record.html") + '">每周记录模板</a>' +
+                  '<a href="' + url("templates/weekly-record.html") + '">制作记录模板</a>' +
                 "</div>" +
               "</div>" +
               "<div>" +
@@ -245,6 +248,53 @@
     );
   }
 
+  function topicGroupMarkup(group, compact) {
+    if (compact) {
+      return (
+        '<a class="topic-group compact group-' + esc(group.id) + ' reveal" href="' + url("program.html#group-" + group.id) + '">' +
+          '<div class="topic-group-head">' +
+            '<span class="topic-group-no">' + esc(group.no) + "</span>" +
+            '<div><p class="topic-group-kicker">' + esc(group.kicker) + '</p><h3 class="topic-group-title">' + esc(group.title) + "</h3></div>" +
+            '<span class="topic-count">' + (group.topics || []).length + " 项</span>" +
+          "</div>" +
+          '<p class="topic-group-desc">' + esc(group.desc) + "</p>" +
+          '<div class="topic-tags">' + (group.topics || []).map(function (topic) { return "<span>" + esc(topic.name) + "</span>"; }).join("") + "</div>" +
+        "</a>"
+      );
+    }
+    return (
+      '<article class="topic-group group-' + esc(group.id) + ' reveal" id="group-' + esc(group.id) + '">' +
+        '<div class="topic-group-head">' +
+          '<span class="topic-group-no">' + esc(group.no) + "</span>" +
+          '<div><p class="topic-group-kicker">' + esc(group.kicker) + '</p><h3 class="topic-group-title">' + esc(group.title) + "</h3></div>" +
+          '<span class="topic-count">' + (group.topics || []).length + " 项主题</span>" +
+        "</div>" +
+        '<p class="topic-group-desc">' + esc(group.desc) + "</p>" +
+        '<div class="topic-list">' +
+          (group.topics || []).map(function (topic, index) {
+            return (
+              '<div class="topic-row">' +
+                '<span class="topic-num">' + String(index + 1).padStart(2, "0") + "</span>" +
+                '<div class="topic-copy"><h4>' + esc(topic.name) + "</h4><p>" + esc(topic.desc) + "</p></div>" +
+                '<span class="topic-weeks">' + esc(topic.weeks) + "</span>" +
+              "</div>"
+            );
+          }).join("") +
+        "</div>" +
+      "</article>"
+    );
+  }
+
+  function posterCard(poster) {
+    const src = url("assets/img/posters/" + poster.file);
+    return (
+      '<a class="poster-card reveal" href="' + src + '" target="_blank" rel="noopener" data-lightbox data-full="' + src + '" data-title="' + esc(poster.title) + '" data-caption="' + esc(poster.caption + " " + poster.takeaway) + '" data-alt="' + esc(poster.alt) + '">' +
+        '<span class="poster-frame"><img src="' + src + '" width="1086" height="1448" loading="lazy" alt="' + esc(poster.alt) + '"></span>' +
+        '<span class="poster-caption"><span class="poster-no">' + esc(poster.no) + "</span><span>" + esc(poster.title) + '</span><span class="poster-open" aria-hidden="true">↗</span></span>' +
+      "</a>"
+    );
+  }
+
   function renderHome() {
     const statsEl = document.getElementById("home-stats");
     if (statsEl) {
@@ -257,6 +307,9 @@
     }
     const phasesEl = document.getElementById("home-phases");
     if (phasesEl) phasesEl.innerHTML = (DATA.phases || []).map(phaseCard).join("");
+
+    const topicsEl = document.getElementById("home-topic-groups");
+    if (topicsEl) topicsEl.innerHTML = (DATA.topicGroups || []).map(function (group) { return topicGroupMarkup(group, true); }).join("");
 
     const mustdoEl = document.getElementById("home-mustdo");
     if (mustdoEl) {
@@ -375,6 +428,95 @@
     }
   }
 
+  function renderProgramPage() {
+    const program = DATA.program;
+    if (!program) return;
+
+    const groupsEl = document.getElementById("program-topic-groups");
+    if (groupsEl) groupsEl.innerHTML = (DATA.topicGroups || []).map(function (group) { return topicGroupMarkup(group, false); }).join("");
+
+    const formatEl = document.getElementById("program-format");
+    if (formatEl) {
+      formatEl.innerHTML = (program.format || []).map(function (item) {
+        return '<article class="step-card reveal"><span class="step-number">' + esc(item.no) + "</span><h3>" + esc(item.title) + "</h3><p>" + esc(item.desc) + "</p></article>";
+      }).join("");
+    }
+
+    const processEl = document.getElementById("program-process");
+    if (processEl) {
+      processEl.innerHTML = (program.process || []).map(function (item) {
+        return '<article class="rhythm-step reveal"><span class="step-label">' + esc(item.no) + ' / STEP</span><h3>' + esc(item.title) + "</h3><p>" + esc(item.desc) + "</p></article>";
+      }).join("");
+    }
+
+    const faqEl = document.getElementById("program-faq");
+    if (faqEl) {
+      faqEl.innerHTML = (program.faq || []).map(function (item) {
+        return '<details class="faq-item reveal"><summary><span>' + esc(item.q) + '</span><span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-answer"><p>' + esc(item.a) + "</p></div></details>";
+      }).join("");
+    }
+
+    const postersEl = document.getElementById("program-posters");
+    if (postersEl) postersEl.innerHTML = (program.posters || []).map(posterCard).join("");
+
+    const includesEl = document.getElementById("program-fee-includes");
+    if (includesEl) {
+      includesEl.innerHTML = ((program.fee && program.fee.includes) || []).map(function (line) { return "<li>" + esc(line) + "</li>"; }).join("");
+    }
+    const stepsEl = document.getElementById("program-fee-steps");
+    if (stepsEl) {
+      stepsEl.innerHTML = ((program.fee && program.fee.steps) || []).map(function (step, index) {
+        return '<span class="fee-step"><small>0' + (index + 1) + "</small>" + esc(step) + "</span>";
+      }).join('<span class="arrow" aria-hidden="true">→</span>');
+    }
+
+    document.querySelectorAll("[data-program-fee]").forEach(function (node) {
+      node.textContent = (program.fee && program.fee.price) || "";
+    });
+    document.querySelectorAll("[data-program-fee-label]").forEach(function (node) {
+      node.textContent = (program.fee && program.fee.label) || "";
+    });
+    document.querySelectorAll("[data-program-fee-note]").forEach(function (node) {
+      node.textContent = (program.fee && program.fee.note) || "";
+    });
+  }
+
+  function initPosterDialog() {
+    const dialog = document.getElementById("posterDialog");
+    if (!dialog) return;
+    const image = document.getElementById("posterDialogImage");
+    const title = document.getElementById("posterDialogTitle");
+    const caption = document.getElementById("posterDialogCaption");
+    const full = document.getElementById("posterDialogFull");
+    const closeButtons = dialog.querySelectorAll("[data-dialog-close]");
+
+    document.addEventListener("click", function (event) {
+      const trigger = event.target.closest("[data-lightbox]");
+      if (!trigger) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (typeof dialog.showModal !== "function") return;
+      event.preventDefault();
+      const src = trigger.dataset.full || trigger.getAttribute("href");
+      image.src = src;
+      image.alt = trigger.dataset.alt || "";
+      title.textContent = trigger.dataset.title || "";
+      caption.textContent = trigger.dataset.caption || "";
+      full.href = src;
+      dialog.showModal();
+      document.body.classList.add("dialog-open");
+    });
+
+    closeButtons.forEach(function (button) {
+      button.addEventListener("click", function () { dialog.close(); });
+    });
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", function () {
+      document.body.classList.remove("dialog-open");
+    });
+  }
+
   function initChecklist() {
     const list = document.getElementById("deliverables-list");
     if (!list) return;
@@ -448,10 +590,12 @@
     mountChrome();
     initMenu();
     renderHome();
+    renderProgramPage();
     renderProjectPage();
     renderStudentsPage();
     renderRecordsPage();
     initChecklist();
+    initPosterDialog();
     initReveal();
   }
 

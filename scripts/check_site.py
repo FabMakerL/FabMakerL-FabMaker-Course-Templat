@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv"}
 REQUIRED_PAGES = [
     "index.html",
+    "program.html",
     "project.html",
     "requirements.html",
     "guide.html",
@@ -137,11 +138,15 @@ def main() -> int:
     dynamic_ids: dict[Path, set[str]] = {}
     project_page = (ROOT / "project.html").resolve()
     requirements_page = (ROOT / "requirements.html").resolve()
+    program_page = (ROOT / "program.html").resolve()
     dynamic_ids[project_page] = {
         "phase-" + str(phase.get("id", "")) for phase in data.get("phases", [])
     }
     dynamic_ids[requirements_page] = {
         str(item.get("id", "")) for item in data.get("deliverables", [])
+    }
+    dynamic_ids[program_page] = {
+        "group-" + str(group.get("id", "")) for group in data.get("topicGroups", [])
     }
 
     checked_links = 0
@@ -219,6 +224,13 @@ def main() -> int:
             errors.append(f"data.js records: slug {slug!r} must be lowercase kebab-case")
         elif not (ROOT / "records" / f"{slug}.html").is_file():
             errors.append(f"data.js records: missing records/{slug}.html for {record.get('title', slug)!r}")
+
+    for poster in data.get("program", {}).get("posters", []):
+        file_name = str(poster.get("file", ""))
+        if not file_name:
+            errors.append("data.js program.posters: entry without file")
+        elif not (ROOT / "assets" / "img" / "posters" / file_name).is_file():
+            errors.append(f"data.js program.posters: missing assets/img/posters/{file_name}")
 
     # Every status url in the Pages workflow should exist if the workflow is present.
     workflow = ROOT / ".github" / "workflows" / "pages.yml"

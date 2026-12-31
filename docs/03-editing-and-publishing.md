@@ -1,6 +1,6 @@
 # 编辑、检查与发布
 
-本文件面向课程组与负责维护模板的学员。目标：在不引入构建工具的前提下，安全地改课程配置、增加学员与周志、发布到 GitHub Pages。
+本文件面向课程组与负责维护模板的学员。目标：在不引入构建工具的前提下，安全地改课程配置、21 项主题与海报、增加学员与制作记录、发布到 GitHub Pages。
 
 ## 1. 本地预览与检查
 
@@ -39,12 +39,17 @@ python scripts/check_site.py
 ```js
 "meta": {
   "courseName": "FabMaker",
-  "courseSubtitle": "课程展示与记录",
-  "cohort": "2026 · 模板 v0.1",
+  "courseSubtitle": "数字制造与项目实践",
+  "cohort": "WEBB LAB · 20 周项目工作室",
+  "studio": "WEBB LAB · WspaceTech",
+  "lab": "贵阳 WEBB LAB",
+  "mentor": "Ziro",
+  "price": "20 周课程试行价 ¥6,000 / 人",
   "repository": "https://github.com/FabMakerL/FabMakerL-FabMaker-Course-Templat",
   "reference": "https://fabacademy.org/2026/labs/chaihuo/",
-  "defaultDeadline": "每周日 23:59（Asia/Shanghai），以课程组通知为准",
-  "updated": "2026-12-31"
+  "defaultDeadline": "每周线上课后提交，具体以课程组通知为准",
+  "updated": "2026-12-31",
+  "disclaimer": "FAB Maker 为 WEBB LAB 独立课程，不属于 Fab Academy 官方文凭课程。"
 }
 ```
 
@@ -54,12 +59,14 @@ python scripts/check_site.py
 - 所有页面 `<title>` 与 `<meta name="description">`；
 - 页脚的项目名（由 `data.js` 自动出现，但静态文案中的课程名需人工搜索替换）。
 
-### 2.2 阶段、12 周模块、D1–D8、量规
+### 2.2 21 项主题、20 周节奏、阶段、D1–D8、量规
 
 这些动态内容集中在 `data.js`：
 
 - `phases`：项目页的六阶段卡片与首页阶段卡片；`id` 同时用于 `#phase-<id>` 锚点。
-- `modules`：项目页 12 周表格。
+- `modules`：项目页 20 周课程节奏表。
+- `topicGroups`：首页的三组主题预览、课程体系页的 21 项主题与 `#group-<id>` 锚点；每项包含名称、说明与出现周次。
+- `program`：线上 / 线下学习方式、四步过程、适合人群、费用与登记、FAQ、7 张海报（`posters`）。
 - `deliverables`：首页必做卡片、必做页清单与浏览器自检；`id` 同时用于 `requirements.html#D1` 等锚点。
 - `rubric`：必做页评价量规表。
 - `stats`：首页数字；需要与项目周期、D 数量等口径一致。
@@ -68,10 +75,11 @@ python scripts/check_site.py
 
 - [使用规范与学员必做说明](01-usage-guide.md)
 - [主题项目内容大纲](02-theme-outline.md)
+- [课程体系与 21 项主题说明](04-program-overview.md)
 
 ### 2.3 课程正文与 hero 文案
 
-首页、主题项目页和规范页的主标题、分节介绍、安全说明主要是静态 HTML。改这些文字时：
+首页、课程体系页、主题项目页和规范页的主标题、分节介绍、安全说明主要是静态 HTML。改这些文字时：
 
 - 每页只保留一个 `<h1>`；
 - 不要写死会随着数据变化的统计数字（或同步改 `stats`）；
@@ -111,7 +119,7 @@ Copy-Item templates\student-portfolio.html students\<github-handle>.html
   "name": "林伟",
   "initials": "LW",
   "track": "结构",
-  "role": "结构设计 / 记录员",
+  "role": "结构设计 / 制作记录",
   "tagline": "把电池仓做成不用工具就能拆的结构。",
   "week": "W04",
   "progress": 25,
@@ -130,7 +138,7 @@ Copy-Item templates\student-portfolio.html students\<github-handle>.html
 - 首页只显示 `featured: true` 的前 2 位（不足 2 位则全显示），作品墙显示全部；`featured` 可按课程需要调整。
 - 学员本人同意后才使用真实姓名、头像、方向与媒体。
 
-## 4. 新增一篇课程 / 小组周志
+## 4. 新增一篇制作记录
 
 ### 4.1 复制模板
 
@@ -138,11 +146,11 @@ Copy-Item templates\student-portfolio.html students\<github-handle>.html
 cp templates/weekly-record.html records/week-NN.html
 ```
 
-`NN` 使用两位数字（如 `week-05.html`）；若与原模板占位冲突，按实际周次调整滚动号。按课程安排可以跳号，但 `data.js` 中的 `slug`、页面文件名与卡片 `week` 必须一致。
+`NN` 使用两位数字（如 `week-06.html`）。按 20 周课程节奏可跳号，但 `data.js` 中的 `slug`、页面文件名与卡片 `week` 必须一致。个人制作记录可以由学员本人维护；共同制作记录可由一位汇总人整理，但要写清每位贡献者。
 
-### 4.2 编辑周志
+### 4.2 编辑制作记录
 
-1. 替换 `<title>`、`record-title`、日期、作者 / 小组、模块与 D 关联。
+1. 替换 `<title>`、`record-title`、日期、作者 / 个人或共同制作小组、模块与 D 关联。
 2. 删除 `template-banner`。
 3. 按“本周问题 → 过程 → 结果 / 数据 → 踩坑与修正 → 证据 → AI 声明 → 下一步”填写。
 4. 删除示例性的“示例 / 占位”文字，填入真实内容与链接。
@@ -150,11 +158,11 @@ cp templates/weekly-record.html records/week-NN.html
 
 ```js
 {
-  "week": "W05",
-  "slug": "week-05",
+  "week": "W06",
+  "slug": "week-06",
   "title": "首件打印之后，我们发现卡扣根本按不下去",
-  "author": "第 2 组 / 轮值记录：Ada",
-  "date": "2026-11-06",
+  "author": "示例学员 Ada / 制作记录",
+  "date": "2026-10-09",
   "tags": ["增材制造", "结构", "装配"],
   "excerpt": "第一版卡扣看起来很美，直到我们真的把它装到电池仓上。",
   "status": "已发布"
@@ -166,21 +174,28 @@ cp templates/weekly-record.html records/week-NN.html
 ### 4.3 媒体目录
 
 ```text
-assets/media/records/week-05/
-├─ w05-first-print-wide.jpg
-├─ w05-first-print-detail.jpg
-└─ w05-battery-latch-test.mp4
+assets/media/records/week-06/
+├─ w06-first-print-wide.jpg
+├─ w06-first-print-detail.jpg
+└─ w06-battery-latch-test.mp4
 ```
 
-页面中引用：`../assets/media/records/week-05/w05-first-print-wide.jpg`。
+页面中引用：`../assets/media/records/week-06/w06-first-print-wide.jpg`。
+
+### 4.4 编辑海报与费用
+
+- 海报原图在 `assets/img/posters/`，当前为 7 张（`01-course-key-visual.jpg` … `07-fee-and-registration.jpg`），原始尺寸 1086 × 1448。
+- 改海报：先替换对应原文件（保持文件名或同步 `data.js` 的 `program.posters[].file`），再更新 `title` / `caption` / `takeaway` / `alt`。不要用压缩图覆盖课程原图后忘记检查清晰度。
+- 改主题：编辑 `data.js` 的 `topicGroups`；每组 7 项是海报口径，变更时同步 `docs/04-program-overview.md`、`program.html` 与 `README.md`。
+- 改费用 / 登记：编辑 `data.js` 的 `program.fee`，并同步 `program.html` 的费用说明、`docs/04-program-overview.md` 与 `README.md` 中的价格口径。海报中的 ¥6,000 是试行价，正式发布前请由课程组确认。
 
 ## 5. 移除示例内容（正式开课前）
 
 逐项检查：
 
 - [ ] `data.js` 的 `students` 与 `records` 删除示例条目，或保留 1–2 个并明确标注“示例”。
-- [ ] 删除或替换 `students/demo-*.html` 与 `records/week-01.html`、`week-04.html`、`week-07.html` 中的示例数据。
-- [ ] 首页、项目页、必做页、规范页中所有“示例 / 占位 / 模板 v0.1”字样按实际状态更新。
+- [ ] 删除或替换 `students/demo-*.html` 与 `records/week-01.html`、`week-06.html`、`week-10.html` 中的示例数据。
+- [ ] 首页、课程体系页、项目页、必做页、规范页中所有“示例 / 占位”字样按实际状态更新。
 - [ ] 首页、页脚、文档中的 `FabMakerL/...Templat` 模板仓库地址改为课程实际仓库地址。
 - [ ] 示例姓名、进度、图片占位描述、测试数据全部替换或删除。
 - [ ] 确认所有媒体许可与学员发布同意。
@@ -213,7 +228,7 @@ assets/media/records/week-05/
 
 - [ ] 首页、project、requirements、guide、students、records 均能打开。
 - [ ] 导航在当前页高亮；移动端菜单可打开、可关闭，`Esc` 有效。
-- [ ] 至少一个学员页、一个周志页、两个模板页、404 页面可打开。
+- [ ] 课程体系页、海报灯箱、至少一个学员页、一个制作记录页、两个模板页与 404 页面可打开。
 - [ ] 首页动态卡片、筛选 / 搜索、必做自检与重置正常。
 - [ ] 没有 404 的图片 / 视频；没有控制台未捕获错误。
 - [ ] 在约 375 px 宽度下无横向溢出；长表格可横向滚动。

@@ -1,13 +1,16 @@
 # 贡献与提交约定
 
-感谢你把真实的学习过程留在这里。提交前请先阅读 [使用规范](docs/01-usage-guide.md) 和 [学员必做](docs/01-usage-guide.md#4-每个学员必须要做的八项交付)。本文件是日常 PR 的速查版。
+感谢你把真实的学习过程留在这里。提交前请先阅读 [课程体系与 21 项主题](docs/04-program-overview.md)、[使用规范](docs/01-usage-guide.md) 和 [学员必做](docs/01-usage-guide.md#4-每个学员必须要做的八项交付)。本文件是日常 PR 的速查版。
+
+> **FAB Maker 为 WEBB LAB 独立课程，不属于 Fab Academy 官方文凭课程。**
 
 ## 1. 只改该改的地方
 
 | 你的身份 | 可以修改 |
 |---|---|
 | 学员 | `students/<你的 GitHub handle>.html` 与 `assets/media/students/<你的 GitHub handle>/`；必要时在自己的 PR 中提出 `data.js` 字段修改 |
-| 组长 / 轮值记录员 | 本组 `records/week-NN.html`、`assets/media/records/week-NN/`，以及 `data.js` 中对应周志条目 |
+| 学员（制作记录） | 自己的 `records/week-NN.html`（或共同制作时经同意的记录页）、`assets/media/records/week-NN/`，以及 `data.js` 中对应制作记录条目 |
+| 同伴评审 | PR 评论、评审记录；每周至少评审 1 位同伴，不替他人改页面或补写证据 |
 | 导师 / 助教 | 课程配置、共享页面、模板、文档、评审与合并 |
 
 不要直接提交到 `main`。不要修改别人的个人页面、删除失败历史或放宽安全 / 考核规则。
@@ -28,7 +31,7 @@ git push -u origin student/<handle>/wNN
 
 在 GitHub 发起 PR：
 
-- 标题：`[WNN][handle] <本周一句话成果>`，例如 `[W05][ada] 公差试片与结构首件`。
+- 标题：`[WNN][handle] <本周一句话成果>`，例如 `[W06][ada] 公差试片与结构首件`。
 - 描述：本周问题、做了什么、证据链接、已知阻塞、下一步。
 - 评审：至少 1 位同伴或助教；导师在阶段闸门处做最终确认。
 - 合并：建议 Squash merge；合并后确认 Pages 工作流成功。
@@ -71,7 +74,7 @@ git push -u origin student/<handle>/wNN
 - 提交类型：`docs`（记录与文档）、`feat`（新功能 / 模板结构）、`fix`（修正错误）、`media`（媒体更新）、`chore`（维护）。
 - 提交示例：`fix(w04): correct broken kerf-test image path`。
 - 文件命名：小写英文、数字与连字符；不使用空格与中文文件名（页面可见文字不受此限）。
-- 学员页：`students/<handle>.html`；媒体目录：`assets/media/students/<handle>/`；周志：`records/week-NN.html`。
+- 学员页：`students/<handle>.html`；媒体目录：`assets/media/students/<handle>/`；制作记录：`records/week-NN.html`。
 - 具体示例见 [编辑、检查与发布](docs/03-editing-and-publishing.md) 与 [使用规范](docs/01-usage-guide.md)。
 
 ## 5. 内容底线
